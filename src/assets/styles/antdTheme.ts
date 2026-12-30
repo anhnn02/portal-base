@@ -4,11 +4,16 @@ import type { ThemeConfig } from 'antdv-next';
 const readColor = (name: string) =>
   getComputedStyle(document.documentElement).getPropertyValue(`--color-${name}`).trim();
 
+const borderRadius = 8;
+/** Khoảng chừa hai bên mục menu, AppSidebarMenu dùng lại để tính lề mục con */
+export const menuItemMarginInline = 12;
+
 /** Theme của antd lấy màu từ Tailwind. Đổi màu thì sửa main.css, không sửa ở đây */
 export const antdTheme: ThemeConfig = {
   token: {
     colorPrimary: readColor('primary'),
     colorPrimaryHover: readColor('primary-hover'),
+    colorPrimaryBg: readColor('primary-bg'),
     colorLink: readColor('primary'),
     colorLinkHover: readColor('primary-hover'),
     colorSuccess: readColor('success'),
@@ -17,10 +22,32 @@ export const antdTheme: ThemeConfig = {
     colorWarningBg: readColor('warning-bg'),
     colorError: readColor('error'),
     colorErrorBg: readColor('error-bg'),
+    colorTextHeading: readColor('heading-text'),
     colorText: readColor('primary-text'),
     colorTextSecondary: readColor('secondary-text'),
+    colorTextTertiary: readColor('muted-text'),
     colorBgLayout: readColor('body'),
     colorBgContainer: readColor('surface'),
+    colorBorder: readColor('border'),
     colorBorderSecondary: readColor('border'),
+    borderRadius,
+    /** Card, Modal: góc mềm hơn nút và ô nhập */
+    borderRadiusLG: 12,
+  },
+  components: {
+    Menu: {
+      itemBg: 'transparent',
+      subMenuItemBg: 'transparent',
+      itemColor: readColor('primary-text'),
+      itemHoverBg: readColor('hover'),
+      itemSelectedBg: readColor('primary-bg'),
+      itemSelectedColor: readColor('primary'),
+      groupTitleColor: readColor('muted-text'),
+      itemBorderRadius: borderRadius,
+      /** Chừa hai bên để mục đang chọn là một khối bo góc nằm trong sidebar */
+      itemMarginInline: menuItemMarginInline,
+      /** Bỏ viền phải của menu inline, chỉ giữ viền của sidebar */
+      activeBarBorderWidth: 0,
+    },
   },
 };

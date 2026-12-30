@@ -1,28 +1,31 @@
 import type { App } from 'vue';
+import { useToast } from '@/composables/useToast';
+import { TEXT } from '@/constants/text';
 
-type ErrorNotifier = (errorCode: string) => void;
+interface ReportOptions {
+  /** Đã báo cho người dùng ở nơi khác (ví dụ lỗi API), chỉ ghi về hệ thống */
+  silent?: boolean;
+}
 
-let notify: ErrorNotifier | null = null;
 /** Một lỗi có thể đi qua nhiều nơi bắt, chỉ báo lần đầu */
 const reportedErrors = new WeakSet<object>();
-
-/** Component nằm trong AApp đăng ký cách hiện toast, vì toast cần theme của antd */
-export const setErrorNotifier = (notifier: ErrorNotifier) => {
-  notify = notifier;
-};
 
 const createErrorCode = () => `ERR-${Math.random().toString(36).slice(2, 7).toUpperCase()}`;
 
 /** Mọi lỗi không lường trước của app đều đi qua đây (mục 5.14) */
-export const reportError = (error: unknown, source: string) => {
+export const reportError = (
+  error: unknown,
+  source: string,
+  { silent = false }: ReportOptions = {},
+) => {
   if (typeof error === 'object' && error !== null) {
     if (reportedErrors.has(error)) return;
     reportedErrors.add(error);
   }
   const errorCode = createErrorCode();
   console.error(`[${errorCode}] ${source}`, error);
-  // Chờ chốt 5.14d: gửi mã lỗi, câu lỗi, stack, trang, người dùng, phiên bản app về nơi nhận lỗi
-  notify?.(errorCode);
+  // 5.14d: gửi mã lỗi, câu lỗi, stack, trang, người dùng, phiên bản app về API backend hoặc GlitchTip
+  if (!silent) useToast().error(`${TEXT.UNEXPECTED_ERROR} Mã lỗi: ${errorCode}`);
 };
 
 /** Bắt lỗi ở 3 nơi: trong Vue, lỗi thường ngoài Vue, Promise lỗi ngoài Vue */

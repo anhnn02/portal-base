@@ -1,3 +1,4 @@
+import eslintComments from '@eslint-community/eslint-plugin-eslint-comments/configs';
 import eslintConfigPrettier from 'eslint-config-prettier';
 import pluginVue from 'eslint-plugin-vue';
 import tseslint from 'typescript-eslint';
@@ -11,6 +12,11 @@ export default tseslint.config(
   ...tseslint.configs.recommended,
   ...pluginVue.configs['flat/recommended'],
   eslintConfigPrettier,
+  eslintComments.recommended,
+  {
+    // Tắt luật phải ghi lý do sau --
+    rules: { '@eslint-community/eslint-comments/require-description': 'error' },
+  },
   {
     files: ['src/**/*.vue'],
     languageOptions: {
@@ -203,7 +209,13 @@ export default tseslint.config(
         'error',
         {
           paths: [{ name: 'dayjs', message: 'Dùng @/utils/dayjs' }],
-          patterns: [{ group: ['@/services/**'], message: 'Gọi qua composable' }],
+          patterns: [
+            { group: ['@/services/**'], message: 'Gọi qua composable' },
+            {
+              group: ['@/composables/useApi', 'axios'],
+              message: 'Gọi API qua use<Tên> trong composables',
+            },
+          ],
         },
       ],
     },
@@ -217,8 +229,18 @@ export default tseslint.config(
           paths: [{ name: 'dayjs', message: 'Dùng @/utils/dayjs' }],
           patterns: [
             {
-              group: ['@/services/**', '@/store/**', '@/views/**', '@/components/common/**'],
+              group: [
+                '@/services/**',
+                '@/store/**',
+                '@/views/**',
+                '@/components/common/**',
+                '!@/components/common/SkeletonTable.vue',
+              ],
               message: 'base không biết nghiệp vụ',
+            },
+            {
+              group: ['@/composables/useApi', 'axios'],
+              message: 'Gọi API qua use<Tên> trong composables',
             },
           ],
         },
@@ -248,6 +270,53 @@ export default tseslint.config(
       'vue/no-restricted-html-elements': [
         'error',
         { element: 'svg', message: 'Khai báo icon trong assets/icons' },
+      ],
+    },
+  },
+  {
+    // Màn hình và common chỉ dùng Base*: không import component antdv-next, không dùng thẻ HTML đã có Base*.
+    // Phải ghi lại luật icon và svg ở trên, vì khối sau ghi đè cả luật.
+    files: ['src/views/**/*.{ts,vue}', 'src/components/common/**/*.{ts,vue}'],
+    rules: {
+      '@typescript-eslint/no-restricted-imports': [
+        'error',
+        {
+          paths: [
+            {
+              name: 'antdv-next',
+              allowTypeImports: true,
+              message: 'Dùng Base* trong components/base, chỉ được import type',
+            },
+          ],
+          patterns: [
+            {
+              group: ['@tabler/icons-vue', '@antdv-next/icons', '@iconify/*'],
+              message: 'Dùng <BaseIcon name="..." />',
+            },
+            {
+              group: ['@/assets/icons', '@/assets/icons/**'],
+              allowTypeImports: true,
+              message: 'Dùng <BaseIcon name="..." />',
+            },
+          ],
+        },
+      ],
+      'vue/no-restricted-html-elements': [
+        'error',
+        { element: 'svg', message: 'Khai báo icon trong assets/icons' },
+        {
+          element: ['button', 'input', 'select', 'textarea', 'table'],
+          message: 'Dùng Base* tương ứng (BaseButton, BaseInput, BaseSelect, BaseTable)',
+        },
+      ],
+    },
+  },
+  {
+    files: ['src/**/*.vue'],
+    rules: {
+      'vue/no-restricted-class': [
+        'error',
+        '/^(!?-?)([a-z0-9@]+:)*(@container|flex|inline-flex|grid|block|inline|inline-block|hidden|contents|items-|justify-|content-|self-|place-|gap-|space-|p[xytrbl]?-|m[xytrbl]?-|w-|h-|min-|max-|size-|text-|font-|leading-|tracking-|bg-|border|rounded|shadow|ring|outline|opacity-|overflow|truncate|whitespace|break-|z-|top-|left-|right-|bottom-|inset|absolute|relative|fixed|sticky|static|col-|row-|grow|shrink|basis-|order-|cursor-|select-|pointer-|transition|duration-|ease-|animate-|scale-|rotate-|translate-|underline|uppercase|lowercase|capitalize|italic|sr-only|object-|aspect-|divide-|list-|align-)/',
       ],
     },
   },

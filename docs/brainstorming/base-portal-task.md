@@ -19,30 +19,38 @@ Trạng thái: `pending` (chờ chốt), `chốt` (đã quyết), `xong` (đã l
 
 ## Làm tiếp từ đâu (30/12/2026)
 
-Hiện trạng: `base-portal` đã cài đủ thư viện và có khung chạy được (type-check, lint, build đạt, mở trình duyệt không lỗi). Chưa commit. `vue-3-base` không bị sửa.
+Hiện trạng: `base-portal` đã cài đủ thư viện và có khung chạy được (type-check, lint, build đạt, mở trình duyệt không lỗi). Đã commit lần đầu (`330e295`). `vue-3-base` không bị sửa.
 
 Thứ tự làm tiếp:
 
 1. (xong) Duyệt và chạy bộ lệnh 9 bước.
 2. (xong) Cấu hình ra khung ở mục 7. Đã có `CLAUDE.md` và type-check chặt.
-3. (đang chờ duyệt) Danh sách file chép từ `vue-3-base` ở mục 7, duyệt xong mới chép và sửa.
+3. (đã duyệt 30/12/2026) Danh sách file chép từ `vue-3-base` ở mục 7. Đã chép luồng gọi API từ cấu hình tới màn Product (chưa commit), chạy đúng 32 trường hợp với backend giả kiểu omni-chanel.
 4. Làm các `Base*`, sau đó làm màn mẫu Product.
 5. Viết kế hoạch gửi anh Hoàn khi đã chốt hết.
 
-Còn chờ chốt:
+Còn chờ chốt: không còn mục nào. Riêng 5.14d cần hỏi backend đã có hệ thống ghi log chưa.
 
-| Mục | Đề xuất | Cần trước bước |
+Đã chốt ngày 30/12/2026 (trước đây nằm ở bảng chờ chốt):
+
+| Số | Mục | Đã chốt |
 |---|---|---|
-| 2.2. Form, bộ lọc chia cột theo gì | Theo độ rộng khung chứa (container query), không theo màn hình: từ 512px ra 2 cột, từ 768px ra 3 cột (bộ lọc 4 cột). Popup 520px ra 1 cột, 800px ra 2 cột | 3 |
-| 2.5. Form ở màn 992 đến 1199px | 3 cột thay vì 2. Theo ngưỡng ở 2.2 thì ra 3 cột từ màn khoảng 860px | 3 |
-| 2.6. Bộ lọc từ 3 ô trở lên trên điện thoại | Chỉ hiện ô đầu và nút "Bộ lọc", bấm để mở tại chỗ | 3 |
-| 2.7. Xoay điện thoại làm mất chữ đang nhập | `App.vue` luôn khai báo `component-size`: `large` dưới 768px, còn lại `middle`, không để trống | 3 |
-| 2.8. Ô số trang trên điện thoại | Chữ 16px, phân trang gọn "1 / 23" | 3 |
-| 7. Danh sách file chép | Bảng 7.1 tới 7.4, kèm bỏ 4 file hằng số không nơi nào dùng | 3 |
-| 5.13. Lỗi đã hiện tại chỗ (bảng, card, form sửa, ô chọn) thì có hiện thêm toast không | Không hiện toast. Khối lỗi hiện luôn câu báo của backend, ví dụ "Sản phẩm không tồn tại". 401, 403, 422 vẫn xử lý như cũ | 3 |
-| 5.14. Gửi lỗi của app về đâu | Phần bắt lỗi chung đã có trong code (xem 5.14). Còn chọn nơi nhận: API backend nếu đã có hệ thống log, chưa có thì GlitchTip tự cài | 6 |
+| 1 | 2.2. Form, bộ lọc chia cột | Theo độ rộng khung chứa (container query): từ 512px ra 2 cột, từ 768px ra 3 cột (bộ lọc 4 cột) |
+| 2 | 2.5. Form ở màn 992 đến 1199px | 3 cột |
+| 3 | 2.6. Bộ lọc từ 3 ô trở lên trên điện thoại | Hiện ô đầu và nút "Bộ lọc", bấm để mở tại chỗ |
+| 4 | 2.7. Xoay điện thoại làm mất chữ đang nhập | `App.vue` luôn khai báo `component-size`: `large` dưới 768px, còn lại `middle` |
+| 5 | 2.8. Phân trang trên điện thoại | Gọn "1 / 23", chữ 16px |
+| 6 | 5.13. Lỗi đã hiện tại chỗ có hiện thêm toast không | Không. Khối lỗi hiện câu báo của backend. 401, 403 vẫn xử lý như cũ |
+| 7 | 5.14. Lỗi 5xx | `handleError` gọi thêm `reportError` để ghi về hệ thống. 4xx không gửi |
+| 8 | 5.14d. Gửi lỗi của app về đâu | API backend nếu backend đã có hệ thống log, chưa có thì GlitchTip tự cài |
+| 9 | 6.2 tới 6.7. Sửa cây thư mục | Đã sửa trong cây (bỏ 6.5, không vẽ lại hình) |
+| 10 | 7. Danh sách file chép | Bảng 7.1 tới 7.4, đã bỏ phần sinh token |
+| 11 | Màu | Xem "Màu" ở cuối mục 5 |
+| 12 | Luật ESLint | Gộp một bảng ở mục 6. Bỏ 2 luật thành quy ước trong skill. Tắt luật phải ghi lý do |
+| 13 | Backend | Giữ như omni-chanel, không cần hỏi 6 câu ở 5.8 |
+| 14 | Kế hoạch | 6 giai đoạn, xem "Kế hoạch thực hiện" ở mục 7 |
 
-Chưa kiểm tra được: điện thoại thật, backend thật, biểu đồ và bảng phân quyền trên màn nhỏ.
+Chưa kiểm tra được: điện thoại thật, backend thật (dùng backend giả kiểu omni-chanel), biểu đồ và bảng phân quyền trên màn nhỏ.
 
 ## 1. Thư viện UI
 
@@ -73,7 +81,7 @@ Cỡ màn (theo mốc có sẵn của antdv-next):
 | Cỡ màn | Menu trái | Bảng danh sách | Form |
 |---|---|---|---|
 | Từ 1200px | Luôn hiện | Đủ cột | 3 cột |
-| 992 đến 1199px | Ẩn, mở bằng nút ☰ | Đủ cột | 2 cột |
+| 992 đến 1199px | Luôn hiện (đổi 30/12/2026) | Đủ cột | 2 cột |
 | 768 đến 991px | Ẩn, mở bằng nút ☰ | Thu bớt cột phụ | 2 cột |
 | Dưới 768px | Ẩn, mở bằng nút ☰ | Tên, trạng thái, thao tác | 1 cột |
 
@@ -243,7 +251,7 @@ Backend đổi chuỗi thì chỉ sửa value ở file này. Các chuỗi hiện
 
 | Chỗ dùng | Cách viết | Không có quyền |
 |---|---|---|
-| Nút, tab, khối nội dung | `v-if="checkPermissions(PERMISSION.USER_CREATE)"` | Ẩn |
+| Nút, tab, khối nội dung | `v-if="checkPermissions(PERMISSION.PRODUCT_CREATE)"` | Ẩn |
 | Menu | `permission` trong khai báo menu | Ẩn |
 | Route | `meta: { permission: PERMISSION.USER_VIEW }` | Sang trang 403 |
 
@@ -280,7 +288,7 @@ Hai việc khác nhau, chạy ở hai thời điểm:
 | CSS | Tailwind 4 |
 | Gọi API | axios |
 | Ngày giờ | **Chốt:** dayjs, thay moment |
-| Toast | Dùng `message` có sẵn của antdv-next (theo thư viện UI đã chốt), không cài thêm |
+| Toast | vue-sonner 2.1.0 (chốt 30/12/2026, thay `message` của antdv-next), gọi qua `useToast()` |
 | Biểu đồ | **Chốt:** ApexCharts + `vue3-apexcharts`. Khóa đúng `apexcharts@4.7.0` và `vue3-apexcharts@1.8.0`, hai bản MIT cuối cùng (miễn phí, không giới hạn doanh thu). Không nâng lên 5.x và 1.9 trở đi: đã đổi giấy phép, chỉ miễn phí khi công ty, tính cả công ty mẹ, dưới 2 triệu USD/năm |
 | Soạn thảo văn bản | Chỉ thêm khi màn hình cần |
 | Icon | **Chốt:** Tabler (`@tabler/icons-vue`), gọi qua `BaseIcon` |
@@ -289,26 +297,68 @@ Hai việc khác nhau, chạy ở hai thời điểm:
 ### Ngày giờ: dayjs (chốt 28/12/2026)
 
 - Bật 2 plugin `customParseFormat` và `utc`, kèm tiếng Việt, trong một file chung `src/utils/dayjs.ts`. Chưa cần plugin `timezone`.
-- Màn hình chỉ import từ file chung. Đặt luật ESLint chặn import thẳng từ `dayjs`.
+- Màn hình chỉ import từ file chung. ESLint chặn import thẳng từ `dayjs` (bảng luật import ở mục 6).
 - Hàm dùng chung: `formatDate`, `formatDateTime`, `toStartOfDay`, `toEndOfDay` (cố định +7).
 - Quy tắc cho AI: dayjs không sửa biến gốc, phải viết `a = a.add(1, 'day')`.
 - Lý do: antdv-next dùng sẵn dayjs. Đã chạy thử các kiểu xử lý ngày của portal cũ, kết quả khớp moment khi có 2 plugin.
 
-### Toast: `message` của antdv-next
+### Tắt đăng nhập khi chạy dev (30/12/2026)
 
-- Màn hình và interceptor vẫn gọi `useToast()` (`success`, `error`, `warning`, `info`, `closeAll`), không gọi thẳng `message`.
-- Thay phần bên trong `useToast.ts` và `types/toast.ts`.
-- Dùng bản `message` lấy từ `App.useApp()`, không dùng bản import thẳng: bản import thẳng không nhận theme (đã thử, sai màu và bo góc), docs cũng ghi là deprecated.
-- Cách nối: `AppToast.vue` đặt trong `<AApp>`, lấy `message` rồi gán cho `useToast`. Nhờ vậy interceptor của axios vẫn gọi được toast.
+- `.env.development` có `VITE_AUTH_DISABLED=true`: vào thẳng màn hình, không cần đăng nhập, coi như có mọi quyền. Dùng để xem giao diện khi chưa có backend.
+- Cờ đọc ở `constants/app.ts`: `IS_AUTH_DISABLED = import.meta.env.DEV && VITE_AUTH_DISABLED === 'true'`. Bản build (`npm run build`) luôn bắt đăng nhập dù `.env` ghi gì.
+- Chỉ 2 chỗ đọc cờ: router (bỏ kiểm tra đăng nhập và quyền), `userStore.hasPermission` (trả về có quyền).
+- Màn nào gọi API thật thì backend vẫn có thể trả 401 vì không có token. Muốn chạy với backend thì đặt `VITE_AUTH_DISABLED=false`.
+- Kiểu của các biến `VITE_*` khai báo trong `src/env.d.ts`.
 
-| Đang dùng (`ElMessage`) | Đổi sang (`message`) |
-|---|---|
-| `duration` tính bằng mili giây, `TOAST_DURATION = 3_000` | Tính bằng **giây**, phải đổi thành `3` |
-| `grouping: true` gộp thông báo trùng | Không có, đặt `key` theo loại và nội dung |
-| `closeAll()` | `message.destroy()` |
-| `onClick` để đóng | Có `onClick`, đóng bằng `message.destroy(key)` |
-| `dangerouslyUseHTMLString` | Không có, bỏ. Cần định dạng thì truyền VNode |
-| `keepOnRouteChange` | Code riêng của base, giữ nguyên |
+### Toast: vue-sonner (chốt 30/12/2026)
+
+Đổi từ `message` của antdv-next sang vue-sonner. So sánh với vue-toastification (gói Omni đang dùng):
+
+| Số | Tiêu chí | vue-toastification | vue-sonner (chọn) |
+|---|---|---|---|
+| 1 | Bản cho Vue 3 | `2.0.0-rc.5`, bản thử nghiệm từ 10/2021 | `2.1.0`, bản chính thức |
+| 2 | Cập nhật cuối | 05/2022 | 12/2026 |
+| 3 | Lượt tải tuần 22–28/12/2026 | ~206 nghìn | ~3,7 triệu |
+| 4 | Có sẵn | Kéo để đóng | `toast.promise()`, nút hành động, chồng gọn, vuốt để đóng |
+
+Cách dùng (cách 3: một component gốc và một hàm, giống PrimeVue, Nuxt UI):
+
+- Màn hình, `useApi`, router, `reportError` chỉ gọi `useToast()` (`success`, `error`, `warning`, `info`, `closeAll`), không import thẳng `vue-sonner`. Đổi thư viện chỉ sửa `useToast.ts` và `AppToast.vue`.
+- Giao diện từng toast là `components/base/BaseToast.vue` (chốt 30/12/2026): nền trắng, viền nhạt, bóng, icon màu theo loại (thành công, lỗi, cảnh báo, thông tin), nút đóng bên trong. `useToast` gọi `toast.custom(BaseToast, { componentProps: { type, message } })`. Không dùng `rich-colors` của vue-sonner (tô cả khối màu, nhìn nặng).
+- `AppToast.vue` đặt một lần trong `App.vue`: `<Toaster position="top-center" :visible-toasts="3" />`. vue-sonner chỉ lo vị trí, hiệu ứng, vuốt để đóng.
+- Mọi toast hiện 3 giây (`TOAST_DURATION`), kể cả toast có mã lỗi của `reportError`. Rê chuột lên thì dừng đếm.
+- `main.ts` import `vue-sonner/style.css` trước `main.css`.
+- Màu: `BaseToast` dùng class Tailwind của portal (`bg-surface`, `text-success`...), đổi màu trong `main.css` thì toast đổi theo.
+- `duration` trong `useToast` tính bằng giây (`TOAST_DURATION = 3`), bên trong đổi ra mili giây cho vue-sonner.
+- Cùng câu thì dùng chung `id`, toast mới thay toast cũ, không hiện chồng.
+- `keepOnRouteChange`: code riêng của base, đổi route thì đóng các toast không đánh dấu.
+- Đã thử: 32 trường hợp với backend giả đúng hết, màu thành công, cảnh báo, lỗi đúng bộ màu.
+
+### Màu (chốt 30/12/2026)
+
+| Số | Nội dung | Đã chốt |
+|---|---|---|
+| A1 | Khai báo ở đâu | Chỉ trong `@theme static` của `assets/styles/main.css`, viết hex. `assets/styles/antdTheme.ts` đọc lại bằng `getComputedStyle` để đưa vào antd. Không dùng `tokens.json` và script sinh token |
+| A2 | Bộ màu | Slate & Cobalt |
+| A3 | Màu rê chuột nút chính | `#1e3a8a`, đậm hơn màu chính |
+| A4 | Viền ô nhập | Giữ mặc định của antd. Màu `border` chỉ dùng cho kẻ bảng, viền card |
+| A5 | Màu phụ | Chưa có, màn nào cần thì bổ sung |
+| A6 | Tên biến | Theo công dụng |
+
+| Biến Tailwind | Mã | Token antd |
+|---|---|---|
+| `body` | #f8fafc | `colorBgLayout` |
+| `surface` | #ffffff | `colorBgContainer` |
+| `border` | #e2e8f0 | `colorBorderSecondary` |
+| `primary` | #1e40af | `colorPrimary`, `colorLink` |
+| `primary-hover` | #1e3a8a | `colorPrimaryHover`, `colorLinkHover` |
+| `primary-text` | #0f172a | `colorText` |
+| `secondary-text` | #475569 | `colorTextSecondary` |
+| `success`, `success-bg` | #0f766e, #ccfbf1 | `colorSuccess`, `colorSuccessBg` |
+| `warning`, `warning-bg` | #b45309, #fef3c7 | `colorWarning`, `colorWarningBg` |
+| `error`, `error-bg` | #b91c1c, #fee2e2 | `colorError`, `colorErrorBg` |
+
+Lưu ý: phải có `static`, nếu không Tailwind chỉ xuất biến có class dùng và antd đọc ra chuỗi rỗng. Phải đặt cả `colorLink`, nếu không link vẫn màu xanh mặc định của antd.
 
 ## 6. Cấu trúc thư mục
 
@@ -333,7 +383,7 @@ src/
 │  ├─ auth/
 │  │  └─ LoginView.vue              [sửa]
 │  ├─ app/
-│  │  ├─ DashboardView.vue          [sửa]     Bỏ phần demo Product
+│  │  ├─ dashboard/DashboardView.vue [sửa]    Thư mục riêng, card và chart của dashboard đặt cùng chỗ
 │  │  └─ product/                   Màn mẫu CRUD, chỉ có ở môi trường dev
 │  │     ├─ ProductListView.vue     [chuyển]  Danh sách, lọc, phân trang
 │  │     ├─ ProductDetailView.vue   [mới]     Xem chi tiết
@@ -399,6 +449,7 @@ src/
 │  │  ├─ BaseAlert.vue              [mới]
 │  │  │                             -- Đang tải
 │  │  ├─ BaseSpin.vue               [mới]     Phủ mờ một vùng hoặc toàn trang
+│  │  ├─ BaseToast.vue              [mới]     Giao diện một toast, useToast hiện qua vue-sonner
 │  │  ├─ BaseSkeleton.vue           [mới]     Một thanh, một ô hoặc một khối xám
 │  │  └─ BaseLoadingIcon.vue        [mới]     Hình vòng xoay dùng chung
 │  ├─ common/                       Ghép từ base, dùng nhiều màn
@@ -415,8 +466,7 @@ src/
 │     ├─ LayoutAuth.vue             [sửa]     Trang đăng nhập
 │     ├─ AppHeader.vue              [mới]     Tên người dùng, đăng xuất
 │     ├─ AppSidebar.vue             [mới]     Menu, ẩn mục không có quyền
-│     ├─ AppToast.vue               [mới]     Nối message của antdv-next vào useToast
-│     └─ ServiceExpiredModal.vue    [mới]     Popup gói dịch vụ hết hiệu lực (HTTP 422)
+│     ├─ AppToast.vue               [mới]     <Toaster> của vue-sonner, đặt một lần trong App.vue
 │
 ├─ services/                        GỌI API, mỗi tính năng một file
 │  ├─ authService.ts                [sửa]     login, me, logout; gọi useApi() trong hàm
@@ -426,8 +476,7 @@ src/
 │  ├─ useApi.ts                     [sửa]     Axios, token, bắt lỗi chung
 │  ├─ useAsync.ts                   [sửa]     loading / error / data, run trả { success, data }
 │  ├─ useToast.ts                   [sửa]     Thông báo
-│  ├─ useAuth.ts                    [có]
-│  ├─ useServiceExpired.ts          [mới]     Mở popup gói dịch vụ hết hiệu lực
+│  ├─ useAuth.ts                    [sửa]     Lấy lại quyền khi gặp 403
 │  └─ useProduct.ts                 [sửa]     list, detail, create, update, remove
 │
 ├─ schemas/                         LUẬT VALIDATE của form
@@ -444,25 +493,24 @@ src/
 │  └─ appStore.ts                   [mới]     Đóng mở menu
 │
 ├─ constants/
-│  ├─ index.ts                      [có]
 │  ├─ app.ts                        [sửa]     Tên app, số dòng mỗi trang, định dạng ngày
 │  ├─ apiUrl.ts                     [mới]     Đường dẫn API
-│  ├─ icon.ts                       [mới]     ICON_SIZE: sm, md, lg, xl
 │  ├─ permission.ts                 [sửa]     Key quyền → chuỗi backend lưu
 │  ├─ router.ts                     [sửa]     ROUTE_NAME, ROUTE_PATH
-│  ├─ user.ts                       [sửa]     Trạng thái người dùng, bỏ vai trò gắn cứng
-│  └─ storage, regex, text, apiErrorCode, httpStatus, sort, theme  [có]
+│  ├─ storage, regex               [có]
+│  └─ text, apiErrorCode, httpStatus  [sửa]   Câu báo lỗi, mã lỗi riêng của app, thêm 413
 │
 ├─ types/                           KIỂU DỮ LIỆU
-│  ├─ user.ts                       [có]
+│  ├─ user.ts                       [sửa]
 │  ├─ product.ts                    [mới]     Tách từ productService
 │  ├─ common.ts                     [mới]     PageParams, PageResult<T>, SelectOption
 │  ├─ router.d.ts                   [mới]     Khai báo meta: title, permission
 │  ├─ toast.ts                      [sửa]
-│  └─ apiError.ts, axios.d.ts     [có]
+│  └─ apiError.ts, axios.d.ts       [sửa]     ApiError.is(), skipError, showSuccess
 │
 ├─ utils/
 │  ├─ dayjs.ts                      [mới]     Bật plugin, tiếng Việt
+│  ├─ reportError.ts                [mới]     Bắt lỗi chung của app, mã lỗi (5.14)
 │  ├─ date.ts                       [mới]     formatDate, toStartOfDay, toEndOfDay
 │  ├─ format.ts                     [mới]     formatNumber, formatMoney
 │  ├─ download.ts                   [mới]     Tải file xuất từ API
@@ -472,10 +520,7 @@ src/
 │
 └─ assets/
    ├─ icons/index.ts                [sửa]     Đổi sang icon Tabler
-   ├─ tokens/tokens.json            [sửa]     Nguồn màu, font, mốc màn hình duy nhất
-   ├─ tokens/antdTheme.ts           [mới]     Sinh từ tokens.json, không sửa tay
-   ├─ scripts/generate-styles.mjs   [sửa]     Sinh tailwind.css và antdTheme.ts
-   └─ styles/                       main.css [sửa], tailwind.css (sinh ra), utilities/scrollbar.css [có]
+   └─ styles/                       main.css [sửa] (khai báo màu), antdTheme.ts [mới] (đọc màu từ main.css), utilities/scrollbar.css [có]
 ```
 
 ### Đặt gì ở đâu
@@ -506,11 +551,21 @@ src/
 
 Chặn import sai bằng `no-restricted-imports` của ESLint (đã thử trên file `.ts` và `.vue`, chặn đúng):
 
-| Nơi áp dụng | Cấm import |
-|---|---|
-| Mọi nơi, trừ `utils/dayjs.ts` | `dayjs` (dùng `@/utils/dayjs`) |
-| `views/`, `components/` | `@/services/**` |
-| `components/base/` | `@/services/**`, `@/store/**`, `@/views/**`, `@/components/common/**`, trừ `@/components/common/SkeletonTable.vue` |
+Bảng duy nhất cho mọi luật chặn bằng ESLint (gộp 30/12/2026, các mục khác chỉ dẫn về đây):
+
+| Số | Nơi áp dụng | Cấm | Dùng thay |
+|---|---|---|---|
+| 1 | Mọi nơi, trừ `utils/dayjs.ts` | `dayjs` | `@/utils/dayjs` |
+| 2 | `views/`, `components/` | `@/services/**`, `@/composables/useApi`, `axios` | Composable tính năng, ví dụ `useProduct` |
+| 3 | `components/base/` | `@/services/**`, `@/store/**`, `@/views/**`, `@/components/common/**`, trừ `@/components/common/SkeletonTable.vue` | Nhận dữ liệu qua props |
+| 4 | Mọi nơi, trừ `BaseIcon` | `@tabler/icons-vue`, `@antdv-next/icons`, `@iconify/*`, `@/assets/icons` (vẫn cho `import type`), thẻ `<svg>` trong template | `BaseIcon` |
+| 5 | Mọi nơi | `eslint-disable` không ghi lý do | Ghi lý do sau `--` (gói `@eslint-community/eslint-plugin-eslint-comments`) |
+
+Không chặn bằng ESLint, chỉ là quy ước ghi trong skill (chốt 30/12/2026, vì luật dễ bắt nhầm):
+
+1. Màn hình và `common/` không import component từ antdv-next, dùng `Base*`.
+2. Không bọc `try/catch` quanh `run()`, dùng `success` và `error` trả về. Không `toast.error(error.message)`. Không viết thẳng số mã lỗi, `error.status`, `error.code`.
+3. Không dùng `Row`/`Col` để chia bố cục (2.11).
 
 Trong ESLint, nhóm khai báo sau ghi đè nhóm trước, nên mỗi nhóm phải ghi lại đủ cả luật `dayjs`.
 
@@ -549,13 +604,13 @@ Ngoại lệ duy nhất (chốt 30/12/2026): `BaseTable` dùng `common/SkeletonT
 
 ### Bọc gần như toàn bộ component (chốt 29/12/2026)
 
-- Màn hình và `common/` không import component từ antdv-next, chỉ dùng `Base*`. ESLint chặn, vẫn cho `import type`. Đã thử ở thư mục tạm, bắt đúng. Thêm luật này vào `base-portal` khi đã có `BaseButton`.
+- Màn hình và `common/` không import component từ antdv-next, chỉ dùng `Base*`. Không chặn bằng ESLint, là quy ước trong skill (chốt 30/12/2026, xem bảng luật import ở mục 6).
 - Hai kiểu bọc:
   - **Có xử lý thêm:** nút, icon, nhóm nhập liệu, bảng, bộ lọc, biểu đồ, popup.
   - **Bọc mỏng:** các loại còn lại, chỉ chuyển props, sự kiện, slot xuống antdv-next, khoảng 20 dòng một file. Sau này cần đổi thì sửa một chỗ.
 - Đã thử sinh 32 file bọc mỏng: gõ sai prop đều bị type-check bắt (32/32). Dùng thử 7 loại, `v-model`, `items`, slot chạy đúng.
 - `BaseSwitch` phải tự khai báo `v-model:checked` kiểu `boolean`, vì antdv-next khai báo kiểu rộng hơn nên type-check báo lỗi.
-- Không bọc: `ConfigProvider`, `App`, `StyleProvider` (chỉ dùng ở `App.vue`), `message`, `notification` (dùng `useToast`), nhóm chia bố cục như `Flex`, `Space`, `Row`, `Col`, `Typography` (dùng Tailwind).
+- Không bọc: `ConfigProvider`, `App`, `StyleProvider` (chỉ dùng ở `App.vue`), `notification` (thông báo dùng `useToast`), nhóm chia bố cục như `Flex`, `Space`, `Row`, `Col`, `Typography` (dùng Tailwind).
 - Danh sách trên là đủ dùng cho portal. Làm trước những cái màn mẫu Product cần, còn lại làm khi có màn dùng tới.
 
 ### Truyền props xuống component antdv-next bằng `$attrs`
@@ -649,7 +704,7 @@ Sửa hình thì sửa `ket-qua-api.html` rồi chụp lại.
 | 5.4a | `useApi`, viết một lần | Gộp request trùng, mọi lỗi HTTP (5.9), mất mạng, quá thời gian, HTTP 200 nhưng `code` khác 0, câu báo thành công |
 | 5.4b | service, một lần cho mỗi API | `showSuccess: true` cho thêm, sửa, xóa. Nhận thêm `config` khi có màn cần tự xử lý một mã lỗi |
 | 5.4c | màn hình | Chỉ viết thành công thì làm gì tiếp: về danh sách, hoặc tải lại. Không tự báo thành công, không tự báo lỗi API. Mã nào (`code` hoặc HTTP status) tự xử lý thì khai báo `skipError: [mã]` ngay chỗ gọi |
-| 5.4d | ESLint | Trong `views/` và `components/`: cấm `try/catch` quanh `run()`, cấm `toast.error(error.message)`, cấm import thẳng `services/`, `useApi`, `axios`, cấm viết số trong `is()`, `skipError`, `error.status`, `error.code` |
+| 5.4d | ESLint và quy ước | ESLint chặn import thẳng `services/`, `useApi`, `axios` trong `views/`, `components/`. Phần còn lại là quy ước trong skill: không `try/catch` quanh `run()`, không `toast.error(error.message)`, không viết số trong `is()`, `skipError`, không dùng `error.status`, `error.code` (xem bảng luật import ở mục 6) |
 
 ```ts
 const handleCreate = async (payload: ProductPayload) => {
@@ -751,12 +806,11 @@ Nếu backend giữ nguyên kiểu đang có của omni-chanel (đã thử với
 | 5.8b | `code: 200` là thành công (nhóm API ứng dụng tích hợp) | `useApi` nhận cả 0 và 200 |
 | 5.8c | HTTP 401 | Báo một lần, về trang đăng nhập |
 | 5.8d | HTTP 403 | Báo không có quyền, đứng yên, gọi lại `me()` để lấy quyền mới |
-| 5.8e | HTTP 422: gói dịch vụ hết hiệu lực | Popup chung, đóng popup thì đăng xuất. Nhiều request cùng lỗi chỉ hiện một popup |
+| 5.8e | HTTP 422 | Bỏ popup "gói dịch vụ hết hiệu lực" của omni-chanel (chốt 30/12/2026): đó là quy ước riêng của backend omni-chanel, ngược với chuẩn HTTP. 422 xử lý như lỗi 4xx khác: toast câu của backend |
 | 5.8f | HTTP 4xx khác, 5xx | Theo 5.9 |
 | 5.8g | `{ status, msg, data }` | Chưa xử lý, lỗi kiểu này bị coi là thành công. omni-chanel chỉ còn kiểu này ở code không màn nào dùng, nên khi thật sự gặp mới thêm |
 
 - Với backend cũ thì hết phiên và không có quyền chỉ nhận theo HTTP 401, 403. Không nhận `code` 1001, 1004 của vue-3-base, vì nếu backend cũ dùng 1001 cho lỗi nghiệp vụ thì người dùng bị đăng xuất nhầm.
-- HTTP 422 không dùng cho lỗi nhập liệu.
 
 Câu báo theo từng loại lỗi HTTP (đã thử với body có `code`, body rỗng, HTML và JSON lỗi mặc định của Spring):
 
@@ -783,7 +837,7 @@ Cấu trúc dữ liệu của backend omni-chanel (đọc từ `docs/api/api-spe
 | Số | Backend trả | Bản thử cũ | Đổi ở đâu |
 |---|---|---|---|
 | 5.10a | Danh sách: `data: { items, paging: { current, size, total_pages, total_records } }` | Chỉ hiện 1 trang | Service đổi sang `{ items, total }` |
-| 5.10b | Tham số trang có 3 kiểu: `page_index, page_size`; `pageIndex, pageSize`; `page, size` (bắt đầu từ 0, trả `content, totalElements`) | Gửi `page, pageSize` nên luôn ra trang 1 | Màn hình luôn dùng `page, pageSize`, service đổi tên theo từng API |
+| 5.10b | Tham số trang có 3 kiểu: `page_index, page_size`; `pageIndex, pageSize`; `page, size` (truyền thẳng số trang, không trừ 1, trả `content, totalElements`) | Gửi `page, pageSize` nên luôn ra trang 1 | Màn hình luôn dùng `page, pageSize`, service đổi tên theo từng API |
 | 5.10c | Đăng nhập trả `jwt_token`, thông tin người dùng nằm trong JWT | Đăng nhập đúng vẫn đứng ở trang đăng nhập | `authService.login` và `utils/token.ts` (giải mã UTF-8 cho tên tiếng Việt) |
 | 5.10d | Quyền lấy bằng API riêng, chỉ trả `{ permissions }` | Mất tên người dùng sau khi lấy quyền | `userStore.setUserData` chỉ ghi đè phần có trong dữ liệu mới |
 | 5.10e | Vài API trả thẳng dữ liệu, không có vỏ `{ code, message, data }` | Chạy đúng | Không phải đổi |
@@ -958,7 +1012,7 @@ Chỉ cần hỏi backend nếu backend đổi so với omni-chanel (giữ như 
 2. Có luôn trả câu báo khi thêm, sửa, xóa không?
 3. Lỗi nhiều ô và kết quả làm hàng loạt trả về theo dạng nào?
 4. Hết phiên và không có quyền trả bằng HTTP 401, 403 hay HTTP 200 kèm `code`? Nếu là `code` thì số nào? Bản thử chỉ nhận HTTP status.
-5. Gói dịch vụ hết hiệu lực có trả HTTP 422 như omni-chanel không? HTTP 422 có dùng cho lỗi nhập liệu không?
+5. (Bỏ 30/12/2026) Base không còn xử lý riêng HTTP 422.
 6. Mọi API có trả cùng kiểu `{ code, message, data }` không? omni-chanel còn vài API kiểu `{ status, msg }`, lỗi của kiểu này sẽ bị coi là thành công (đã thử).
 
 Đã chạy thử trên trình duyệt với API giả: đổi trang, xóa dòng cuối thì lùi trang, gõ lọc chưa bấm Tìm, tìm hai lần liên tiếp, xóa lỗi.
@@ -1012,7 +1066,7 @@ Chốt có `BaseIcon` (28/12/2026). Bộ icon: Tabler (chốt 28/12/2026), nhi�
 <BaseIcon name="userGroup" size="lg" class="text-primary" />
 ```
 
-- Tên icon lấy từ `assets/icons/index.ts`, số px chỉ khai báo ở `constants/icon.ts`. Gõ sai tên hoặc cỡ là báo lỗi khi build (đã thử).
+- Tên icon lấy từ `assets/icons/index.ts`, số px chỉ khai báo trong `BaseIcon.vue` (`iconSize`). Gõ sai tên hoặc cỡ là báo lỗi khi build (đã thử).
 - Màu theo chữ xung quanh, đổi bằng class Tailwind.
 - Icon trang trí được ẩn với trình đọc màn hình. Icon đứng một mình có ý nghĩa thì truyền `label`.
 
@@ -1195,13 +1249,13 @@ Danh sách file bước này (30/12/2026, chờ duyệt). Chép bản đang có 
 | Số | Nhóm | File |
 |---|---|---|
 | 7.1 | Chép, gần như giữ nguyên | `scrollbar.css`, `ErrorForbidden403.vue`, `ErrorNotFound404.vue`, `constants/`: `httpStatus` (thêm 413), `regex`, `storage`; `utils/validators.ts` (thêm số điện thoại); `public/favicon/` |
-| 7.2 | Chép và sửa | `assets/`: `tokens.json`, `generate-styles.mjs`, `icons/index.ts`, `main.css`; `BaseButton`, `BaseInput`; `LayoutAdmin`, `LayoutAuth`; `useApi`, `useAsync`, `useAuth`, `useToast`; `constants/`: `app`, `apiErrorCode`, `permission`, `router`, `text`; `router/` (3 file); `authService`; `userStore`; `types/`: `apiError`, `axios.d`, `toast`, `user`; `utils/permission.ts`; `LoginView`, `DashboardView`; `main.ts`, `App.vue` |
-| 7.3 | Viết mới vì các file trên cần | `BaseIcon`, `BaseError`, `BaseSpin`, `BaseLoadingIcon`; `AppHeader`, `AppSidebar`, `AppToast`, `ServiceExpiredModal`; `useServiceExpired`; `appStore`; `constants/`: `apiUrl`, `icon`; `authSchema`; `types/`: `common`, `router.d`; `utils/`: `token`, `dayjs`, `date`, `format`, `download`; `antdTheme.ts` (sinh từ `tokens.json`) |
+| 7.2 | Chép và sửa | `assets/`: `icons/index.ts`; `BaseButton`, `BaseInput`; `LayoutAdmin`, `LayoutAuth`; `useApi`, `useAsync`, `useAuth`, `useToast`; `constants/`: `app`, `apiErrorCode`, `permission`, `router`, `text`; `router/` (3 file); `authService`; `userStore`; `types/`: `apiError`, `axios.d`, `toast`, `user`; `utils/permission.ts`; `LoginView`, `DashboardView`; `main.ts`, `App.vue` |
+| 7.3 | Viết mới vì các file trên cần | `BaseIcon`, `BaseError`, `BaseSpin`, `BaseLoadingIcon`; `AppHeader`, `AppSidebar`, `AppToast`; `appStore`; `constants/`: `apiUrl`, `icon`; `authSchema`; `types/`: `common`, `router.d`; `utils/`: `token`, `dayjs`, `date`, `format`, `download`. Đã có sẵn trong base-portal: `main.css`, `antdTheme.ts`, `utils/reportError.ts` |
 | 7.4 | Không chép, khác cây thư mục đã chốt | `constants/index.ts`, `sort.ts`, `theme.ts`, `user.ts`: không nơi nào dùng. Màn nào cần thì thêm lúc đó |
 
 Các file không chép khác đã ghi ở mục 6 (ảnh mẫu của Vite, `LayoutDefault.vue`, `button.css`, `eslint-plugin-check-file.d.ts`). Ngoài `src/`: tạo `.env`, `.env.development`, thêm luật ESLint và quy tắc gọi API vào `CLAUDE.md`.
 
-Chép xong phải đạt: type-check, lint, build; chạy lại các tình huống đăng nhập, F5, quyền, HTTP 401, 403, 422, mất mạng với backend giả kiểu omni-chanel.
+Chép xong phải đạt: type-check, lint, build; chạy lại các tình huống đăng nhập, F5, quyền, HTTP 401, 403, 422 (toast thường), mất mạng với backend giả kiểu omni-chanel.
 
 Khi sửa cần chú ý:
 
@@ -1223,6 +1277,20 @@ Khi sửa cần chú ý:
 - Chú thích trong `apiError.ts`, `useAuth.ts`, `httpStatus.ts` hướng dẫn màn hình tự báo lỗi, ngược quy tắc mới. Sửa khi chép, vì AI đọc sẽ làm theo.
 - Còn 5 lỗi TypeScript, 13 lỗi ESLint, 29 file chưa đúng Prettier (đo 28/12/2026).
 - ESLint chưa nối `eslint-config-prettier` dù đã cài.
+
+### Kế hoạch thực hiện (chốt 30/12/2026)
+
+| GĐ | Việc | Xong khi |
+|---|---|---|
+| 0 | Chốt nốt các mục, gửi kế hoạch cho anh Hoàn | Không còn mục chờ chốt (xong 30/12/2026) |
+| 1 | Nền: hằng số, kiểu, `useApi`, `useAsync`, `useToast`, router, store, đăng nhập, phân quyền | Gọi được API thật hoặc giả, đủ các ca lỗi |
+| 2 | Khung trang: `LayoutAdmin`, `AppHeader`, `AppSidebar`, trang 403, 404 | Chạy đúng 7 độ rộng màn hình |
+| 3 | Component: làm trước các `Base*`, `common/` mà màn Product cần, sau đó làm nốt | Lint, type-check đạt, có trang thử |
+| 4 | Màn mẫu Product (danh sách, thêm, sửa) và dashboard thật | Đủ CRUD, phân quyền, responsive |
+| 5 | Tài liệu và skill cho AI, thử cho AI làm một màn mới | AI làm đúng quy tắc không cần sửa tay |
+| 6 | Kiểm tra trên điện thoại và backend thật, báo cáo anh Hoàn | Có báo cáo |
+
+Mỗi giai đoạn commit một lần, chỉ khi được bảo.
 
 ## 8. Dùng AI với antdv-next
 
@@ -1326,3 +1394,26 @@ Lưu ý:
 - 30/12/2026: chốt chia việc giữa Tailwind và antd cho responsive (2.11): Tailwind là chính, antd chỉ dùng cho cột bảng, `Descriptions`, `useScreen`, `Drawer`. Không dùng `Row`/`Col` (quy ước, không chặn bằng ESLint), bỏ qua mốc `xxxl`.
 - 30/12/2026: thêm 5.14 (bắt lỗi chung, mã lỗi cho người dùng). Đã làm phần bắt lỗi trong base-portal, chờ chốt nơi nhận lỗi.
 - 30/12/2026: 401 hết phiên cũng hiện câu của backend như các lỗi khác (trước là câu cố định "Phiên đăng nhập đã hết hạn", nay chỉ dùng khi backend không gửi câu).
+- 30/12/2026: chốt hết các mục chờ: responsive 2.2, 2.5 tới 2.8; 5.13; lỗi 5xx ghi về hệ thống; nơi nhận lỗi 5.14d; sửa cây thư mục 6.2 tới 6.7 (bỏ 6.5); danh sách file chép 7.1 tới 7.4; màu; gộp bảng luật ESLint, bỏ 2 luật thành quy ước; backend giữ như omni-chanel; kế hoạch 6 giai đoạn. Commit lần đầu `330e295`.
+- 30/12/2026: chép luồng gọi API sang base-portal: hằng số, kiểu, `useApi`, `useAsync`, `useToast`, service, `useProduct`, đăng nhập, router, phân quyền, màn Product, menu theo quyền. 401 hiện câu của backend, 5xx ghi qua `reportError`. Thêm luật ESLint cấm `useApi`, `axios` trong màn hình và bắt buộc ghi lý do khi tắt luật. Chạy đúng 32/32 trường hợp với backend giả.
+- 30/12/2026: bỏ popup "gói dịch vụ hết hiệu lực" khi gặp HTTP 422 (quy ước riêng của backend omni-chanel). Xóa `useServiceExpired.ts`, `ServiceExpiredModal.vue`. 422 xử lý như lỗi 4xx khác.
+- 30/12/2026: đổi toast sang vue-sonner 2.1.0 (so với vue-toastification: bản Vue 3 vẫn là rc từ 2021, ngừng cập nhật từ 2022). `useToast` giữ nguyên cách gọi, `AppToast` thành `<Toaster>`, màu lấy từ `main.css`.
+- 30/12/2026: thêm `BaseToast` làm giao diện toast, bỏ `rich-colors` và khối màu vue-sonner trong `main.css`. Toast có mã lỗi cũng hiện 3 giây.
+- 30/12/2026: thêm cờ `VITE_AUTH_DISABLED` để tắt đăng nhập khi chạy dev (bản build không bị ảnh hưởng), bật lại đoạn kiểm tra đăng nhập trong router. `checkPermissions` gọi lại `userStore.hasPermission`, không lặp logic.
+- 30/12/2026: dọn `constants`, `utils`: bỏ ghi chú đầu file `apiErrorCode.ts`, `httpStatus.ts` (có ví dụ sai), `permission.ts`; `PERMISSION` chỉ còn `PRODUCT_*` làm mẫu; bỏ `APP_VERSION`, `MAX_UPLOAD_SIZE` (mỗi màn tự đặt); `DATE_FORMAT` đổi sang cú pháp dayjs `DD/MM/YYYY`; `utils/dayjs.ts` bật `customParseFormat`, `utc`, tiếng Việt như đã chốt; tiêu đề tab là "`meta.title` | `APP_NAME`" (`APP_NAME = 'Base Portal'`). Giữ `HTTP_STATUS` đủ các mã, kể cả 422.
+- 30/12/2026: giữ `constants/regex.ts` (sửa ghi chú: mọi regex khai báo ở đây), giữ `utils/validators.ts` và `getProductReport` (mẫu API `page, size`); bỏ `DEFAULT_LOCALE`, `SUPPORTED_LOCALES` (chưa dùng i18n).
+- 30/12/2026: menu trong `LayoutAdmin` khai báo `key: RouteName` (gõ sai tên route là báo lỗi). Bỏ 5 kiểu không cần: `ApiErrorCode`, `HttpStatus` (backend có thể trả mã ngoài danh sách), `RoutePath` (chuyển trang bằng tên), `StorageKey`, `RegexKey`.
+- 30/12/2026: menu trái luôn hiện từ 992px (trước là 1200px), dưới 992px mới mở bằng nút ☰. Layout admin đổi sang sidebar trắng có logo, menu 2 cấp (`AppSidebarMenu.vue`), header có tìm kiếm, thông báo, avatar.
+- 30/12/2026: viết lại `BaseButton`: `variant` = primary | outline | text | link (bỏ `secondary` vì trùng `outline`), `danger` thành prop riêng, thêm `icon`, `iconPlacement`, `iconOnly` (label thành chú thích và aria-label), `size`, `to` (ra thẻ a có href, Ctrl + bấm mở tab mới). Màn Sản phẩm: Thêm và Sửa dùng `to`, Xóa là `outline` + `danger`.
+- 30/12/2026: chốt quy tắc style BEM + `@apply` (ghi trong CLAUDE.md). Đã thử: `@reference '@/assets/styles/main.css'` trong `<style scoped>` chạy được cả màu theme, `hover:`, `md:`. 17 file `.vue` hiện viết class Tailwind trong template, chưa chuyển.
+- 30/12/2026: bỏ tiền tố `A` khi import component antdv-next (`Button`, không `AButton`), sửa 14 file. Thêm luật ESLint cho `views/` và `components/common/`: chỉ `import type` từ antdv-next, cấm thẻ `button`, `input`, `select`, `textarea`, `table`. `PageError` dùng lại `BaseError`. Ô lý do từ chối ở màn Sản phẩm tạm giữ `textarea` (có ghi chú tắt luật) vì chưa có `BaseTextarea`.
+- 30/12/2026: `BaseButton` chỉ còn 2 `variant`: `primary` (nền màu) và `secondary` (nền trắng, có viền); bỏ `outline`, `text`, `link`. `danger` vẫn là prop riêng.
+- 30/12/2026: thêm quy tắc comment vào CLAUDE.md (chỉ ghi khi lý do không đọc ra từ code). Bỏ 58 dòng comment trong 14 file của `src/components`, giữ `@vue-expect-error` trong `BaseInput`. Bản trước khi bỏ lưu ở scratchpad `flow/components-truoc-bo-comment`.
+- 30/12/2026: `BaseButton` bỏ các prop chỉ truyền thẳng xuống `Button` (`danger`, `size`, `iconPlacement`, `loading`, `disabled`, `block`), đi qua `$attrs`, vẫn được kiểm tra kiểu nhờ `fallthroughAttributes`. Còn lại: `label`, `variant`, `icon`, `iconOnly`, `type`, `to`, `permission`.
+- 30/12/2026: `BaseButton` bỏ `to`, chỉ `emit('click')`; chuyển trang do màn gọi `router.push` trong `@click`.
+- 30/12/2026: thêm 38 component theo cây thư mục (5 subagent chạy song song): 35 file `components/base/` (ô nhập, ngày giờ, upload, hiển thị, điều hướng, popup) và `ModalConfirm`, `ModalDelete`, `ModalReason` trong `components/common/`. Thêm icon `upload`, kiểu `Dayjs` export từ `utils/dayjs.ts`. Type-check, lint, build đạt; 38 file nạp được trên trình duyệt, chưa dựng thử giao diện từng cái. Chưa làm `AppHeader`, `AppSidebar` (trùng phần menu, thanh trên đã có). Còn chờ chốt: giá trị ngày giờ là object Dayjs hay chuỗi; `ModalReason` có bắt buộc lý do; số cột mặc định `BaseDescriptions` (1/1/2/3); định dạng số `BaseStatistic`; câu chung (Không tải được danh sách, Thử lại) đưa vào `constants/text.ts`.
+- 30/12/2026: bỏ `constants/icon.ts`; bảng cỡ icon `iconSize` (sm 14, md 16, lg 20, xl 24) đặt trong `BaseIcon.vue`, `AppSidebarMenu` import từ đó.
+- 30/12/2026: chuyển 22 file `.vue` sang BEM + `@apply` (base 8, common 5, layouts 3, views 6), đổi tên class chưa đúng BEM (`loading-icon`, `base-skeleton-line`, `sidebar-menu`, `page-form-grid`, `base-filter-open`, `is-closed`...). Thêm luật ESLint `vue/no-restricted-class` chặn class Tailwind trong template. Giữ CSS tay ở `v-bind()` (`AppSidebarMenu`) và `@keyframes`. Bản trước khi chuyển lưu ở scratchpad `flow/src-truoc-bem`.
+- 30/12/2026: làm lại màn danh sách Sản phẩm theo mẫu. `PageList` thành khung card (header, thanh công cụ, bộ lọc mở bằng nút Lọc, bảng). `PageHeader` có breadcrumb tự dựng từ `meta.title` và `meta.parent` của route (thêm `parent` vào `RouteMeta`, màn Thêm/Sửa trỏ về Danh sách), trang Tổng quan luôn đứng đầu. Thêm `BaseSearchInput` (tìm khi Enter hoặc xóa), `utils/format.ts` (`formatCurrency`, `formatDate`), icon `download`, `filter`, `more`. Bảng: ô chọn nhiều dòng và Xóa nhiều mục, cột ảnh + tên, danh mục, thương hiệu, giá, tồn kho (tag), ngày tạo, sắp xếp phía server, menu ⋯ (Sửa, Từ chối, Xóa) theo quyền; dùng `ModalDelete`/`ModalReason`. `Product` thêm `imageUrl`, `category`, `brand`, `stock`, `createdAt`; `ProductPayload` chỉ còn `name`, `price`. Service thêm `deleteProducts`, `exportProducts` (API giả định: `DELETE /products` body `{ids}`, `GET /products/export`). `BaseTable` thêm `scroll.x` để bảng cuộn ngang thay vì tràn, tiêu đề cột không xuống dòng. Mỗi trang mặc định `DEFAULT_PAGE_SIZE` (20).
+- 30/12/2026: menu trái đổi thành nhóm "Quản lý kho" gồm "Sản phẩm" (danh sách) và "Cấu hình". Bỏ mục "Thêm mới" và nhãn NEW, bỏ luôn phần hiển thị badge trong `AppSidebarMenu` vì không còn chỗ dùng. Thêm route `INVENTORY_SETTING` (`/inventory/settings`) và màn mẫu `views/app/inventory/InventorySettingView.vue` (ngưỡng cảnh báo sắp hết hàng, cho phép bán khi hết hàng; Lưu chỉ hiện toast vì chưa có API).
+- 30/12/2026: làm màn Thêm/Sửa sản phẩm theo kiểu màn danh sách, trường lấy theo mẫu `FormAddOA.vue` của omni-chanel (mã chỉ số, tên không ký tự đặc biệt, chọn danh mục bắt buộc, radio làm hiện/ẩn trường, chọn ngày không cho ngày đã qua, trường không bắt buộc). `PageForm` thành card: header có breadcrumb, thân form lưới 1/2/3 cột, chân có nút Hủy/Lưu (trên điện thoại dính đáy). Các trường: Mã, Tên, Danh mục, Thương hiệu, Giá, Hình thức bán (Bán ngay → Tồn kho; Đặt trước → Ngày mở bán), Mô tả. Thêm prop `required` (dấu *) cho BaseInput, BaseSelect, BaseInputNumber, BaseRadioGroup, BaseDatePicker. Thêm `REGEX.DIGITS`, `REGEX.NO_SPECIAL_CHARACTER`; `constants/product.ts` (`PRODUCT_CATEGORIES`, `SALE_TYPE`, `SALE_TYPE_OPTIONS`, `PRODUCT_LIMIT`). `Product` thêm `code`, `saleType`, `openSaleAt`, `description`; `ProductPayload` = Product bỏ `id`, `imageUrl`, `createdAt`. Danh sách hiện tag "Đặt trước". Chạy dev không backend: Lưu chỉ hiện toast rồi về danh sách.

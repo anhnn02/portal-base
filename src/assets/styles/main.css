@@ -1,5 +1,6 @@
 @layer theme, base, antd, components, utilities;
 @import 'tailwindcss' source('../../');
+@import './utilities/scrollbar.css';
 
 /*
  * Màu của portal (bộ Slate & Cobalt), khai báo một lần ở đây. antd đọc lại qua antdTheme.ts.
@@ -7,18 +8,31 @@
  * Viết mã hex, antd không đọc được oklch.
  */
 @theme static {
+  /* Mốc màn hình theo antd (576, 768, 992, 1200, 1600px), để xl: của Tailwind khớp useScreen */
+  --breakpoint-sm: 36rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 62rem;
+  --breakpoint-xl: 75rem;
+  --breakpoint-2xl: 100rem;
+
   /* Nền và bề mặt */
-  --color-body: #f8fafc;
+  --color-body: #f9fafb;
   --color-surface: #ffffff;
-  --color-border: #e2e8f0;
+  --color-border: #e4e7ec;
+  /* Nền khi rê chuột lên mục menu */
+  --color-hover: #f2f4f7;
 
   /* Màu chủ đạo */
   --color-primary: #1e40af;
-  --color-primary-hover: #3b82f6;
+  --color-primary-hover: #1e3a8a;
+  /* Nền rất nhạt của màu chủ đạo, dùng cho mục menu đang chọn */
+  --color-primary-bg: #eff6ff;
 
   /* Chữ */
-  --color-primary-text: #0f172a;
-  --color-secondary-text: #475569;
+  --color-heading-text: #1d2939;
+  --color-primary-text: #344054;
+  --color-secondary-text: #667085;
+  --color-muted-text: #98a2b3;
 
   /* Trạng thái: màu chữ, viền và màu nền nhạt */
   --color-success: #0f766e;
