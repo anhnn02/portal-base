@@ -1,0 +1,14 @@
+{
+  "skills": {
+    "antdv-next": {
+      "commit": "f90245ea497508ee44d51240947ce6427f7254ad",
+      "computedHash": "4fa9c1eda410db5ec72e6d86c273c414b401505fd4800714d89a342ebf807d0d",
+      "installMode": "copy",
+      "ref": "f90245ea497508ee44d51240947ce6427f7254ad",
+      "skillPath": "skills/antdv-next/SKILL.md",
+      "source": "antdv-next/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

@@ -1,0 +1,113 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0}
+body{width:1500px;padding:36px 40px 40px;background:#fff;color:#1f2430;font:16.5px/1.4 "Segoe UI",sans-serif}
+h1{font-size:28px;font-weight:600}
+.sub{color:#5b6475;margin:4px 0 20px}
+.wrap{display:grid;grid-template-columns:930px 1fr;column-gap:40px;align-items:start}
+.r{position:relative;display:flex;align-items:center;height:31px;padding-right:8px;border-radius:5px}
+.r .nm{font:15.5px Consolas,monospace;white-space:nowrap;display:flex;align-items:center;gap:7px}
+.r.d .nm{font-weight:700}
+.r .ds{margin-left:auto;width:445px;flex:none;color:#4a5364;font-size:15.5px;white-space:nowrap}
+.r .st{position:absolute;left:414px;display:flex;gap:3px}
+.g{position:absolute;background:#c3c9d4}
+.v .nm{color:#0f7a4b}.b .nm{color:#1455c0}.c .nm{color:#7a3db8}
+.r.v{background:#f2fbf6}.r.b{background:#f4f8ff}.r.c{background:#f9f4fe}
+.n{width:22px;height:22px;border-radius:50%;background:#262d3d;color:#fff;font:600 13px/22px "Segoe UI";text-align:center;flex:none}
+.p{position:absolute;right:8px;font-size:14px;font-weight:600;color:#8a4b00;background:#fff0d6;border-radius:4px;padding:1px 7px}
+h2{font-size:18px;font-weight:600;margin-bottom:9px}
+.key{display:flex;gap:26px;margin-bottom:18px;color:#38404f;align-items:center}
+.key span{display:flex;align-items:center;gap:8px}
+.sw{width:16px;height:16px;border-radius:4px}
+.box{border:2px solid;border-radius:8px;padding:10px 12px 12px;position:relative}
+.tag{font:600 14px Consolas,monospace;display:block;margin-bottom:8px}
+.bx{border:2px solid #1455c0;border-radius:6px;background:#f4f8ff;color:#1455c0;font:600 14px Consolas,monospace;padding:7px 9px}
+.pg{border-color:#7a3db8;background:#fcf9ff}.pg>.tag{color:#7a3db8}
+.vw{border-color:#0f7a4b;background:#f7fdf9}.vw>.tag{color:#0f7a4b}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.txt{font-weight:600}
+.mt{margin-top:8px}.note{color:#4a5364;font-size:15px;margin-top:8px}
+section+section{margin-top:26px}
+.fl{display:grid;grid-template-columns:22px 1fr;column-gap:10px;row-gap:0}
+.fl .ln{width:2px;height:15px;background:#262d3d;margin-left:10px}
+.fl b{font:600 15px Consolas,monospace}.fl div i{font-style:normal;color:#4a5364;font-size:15px}.fl .n{font-style:normal}.hd{border-style:dashed;padding:8px 10px}.hd>.tag{margin-bottom:5px}
+</style></head><body>
+<h1>Cây thư mục base-portal, lấy màn Sản phẩm làm ví dụ</h1>
+<p class="sub">Màu trong cây khớp với màu ở hình màn hình bên phải.</p>
+<div class="key"><span><i class="sw" style="background:#0f7a4b"></i>views: riêng từng màn</span><span><i class="sw" style="background:#7a3db8"></i>common: khung dùng nhiều màn</span><span><i class="sw" style="background:#1455c0"></i>base: bọc antdv-next</span><span><i class="n" style="font-style:normal">1</i>thứ tự gọi API</span><span><i class="p" style="position:static;font-style:normal">5.2a</i>đang chờ chốt</span></div>
+<div class="wrap"><div id="t"></div><div>
+<section><h2>Màn danh sách</h2>
+<div class="box vw"><span class="tag">ProductListView.vue</span>
+<div class="box pg"><span class="tag">PageList</span>
+<div class="box pg hd"><span class="tag">PageHeader</span><div class="row"><span class="txt">Sản phẩm</span><span class="bx">BaseButton</span></div></div>
+<div class="bx mt">BaseFilter<div class="row mt"><span class="bx" style="flex:1;background:#fff">BaseInput</span><span class="bx" style="flex:1;background:#fff">BaseSelect</span></div></div>
+<div class="bx mt" style="height:92px">BaseTable</div></div></div>
+<p class="note">PageList chia chỗ, ProductListView đặt nội dung vào.</p></section>
+<section><h2>Màn thêm và màn sửa</h2>
+<div class="box vw"><span class="tag">ProductCreateView.vue / ProductEditView.vue</span>
+<div class="box vw" style="background:#fff"><span class="tag">ProductForm.vue</span>
+<div class="box pg"><span class="tag">PageForm</span>
+<div class="box pg hd"><span class="tag">PageHeader</span><span class="txt">Thêm sản phẩm</span></div><div class="row mt"><span class="bx" style="flex:1">BaseInput</span><span class="bx" style="flex:1">BaseInput</span></div>
+<div class="row mt" style="justify-content:flex-end"><span class="bx">Hủy</span><span class="bx">Lưu</span></div></div></div></div>
+<p class="note">Hai màn dùng chung một ProductForm, chỉ khác lúc lưu gọi create hay update.</p></section>
+<section><h2>Thứ tự gọi API</h2><div class="fl" id="f"></div></section>
+</div></div>
+<script>
+// [cấp, tên, mô tả, nhóm màu, bước, mục chờ chốt]; tên có / là thư mục
+const T=[
+[0,'src/',''],
+[1,'views/','Màn hình','v'],
+[2,'auth/LoginView.vue','Đăng nhập'],
+[2,'app/','Các màn sau đăng nhập'],
+[3,'DashboardView.vue','Trang chủ'],
+[3,'product/','Màn mẫu, làm màn mới thì chép theo','v'],
+[4,'ProductListView.vue','Danh sách, giữ số trang và bộ lọc','v',[1],'5.2c'],
+[4,'ProductDetailView.vue','Xem chi tiết','v'],
+[4,'ProductCreateView.vue','Thêm','v'],
+[4,'ProductEditView.vue','Sửa','v'],
+[4,'product.constant.ts','Cột bảng, bộ lọc ban đầu','v'],
+[4,'components/','Component riêng của sản phẩm','v'],
+[5,'ProductForm.vue','Ô nhập và validate của sản phẩm','v'],
+[2,'error/','Trang 403, 404'],
+[1,'components/','Component dùng chung'],
+[2,'base/','Màn hình chỉ dùng Base*, không gọi antdv-next','b'],
+[3,'BaseButton, BaseIcon','Nút, icon','b'],
+[3,'BaseInput, BaseSelect...','Nhập liệu, 15 file','b'],
+[3,'BaseTable, BaseFilter...','Hiển thị dữ liệu, 16 file','b'],
+[3,'BaseTabs, BaseMenu...','Điều hướng, 5 file','b'],
+[3,'BaseModal, BaseDrawer...','Popup, thông báo, 7 file','b'],
+[2,'common/','Ghép từ base, không gọi API','c'],
+[3,'PageList.vue','Khung màn danh sách','c'],
+[3,'PageForm.vue','Khung màn thêm, sửa','c'],
+[3,'PageHeader.vue','Tiêu đề và nút bên phải','c'],
+[3,'ModalConfirm, ModalDelete...','Popup hỏi lại, xóa, nhập lý do','c'],
+[2,'layouts/','Menu trái, thanh trên, trang đăng nhập'],
+[1,'composables/','Logic dùng lại'],
+[2,'useProduct.ts','Gom 5 việc: list, detail, create, update, remove','',[2]],
+[2,'useAsync.ts','Giữ loading, error, data','',[3],'5.2a, 5.2b'],
+[2,'useApi.ts','Gắn token, báo lỗi chung','',[5]],
+[2,'useAuth.ts, useToast.ts','Đăng nhập, thông báo'],
+[1,'services/','Gọi API, mỗi tính năng một file'],
+[2,'productService.ts','Đường dẫn API của sản phẩm','',[4]],
+[2,'authService.ts','Đăng nhập, lấy quyền, đăng xuất'],
+[1,'schemas/','Luật validate: productSchema.ts, authSchema.ts'],
+[1,'types/','Kiểu dữ liệu: product.ts, user.ts'],
+[1,'router/','Đường dẫn trang, chặn đăng nhập và quyền'],
+[1,'store/','Người dùng, token, quyền đang có'],
+[1,'constants/','Hằng số: mã quyền, tên route, cỡ icon'],
+[1,'utils/','checkPermissions, ngày giờ, định dạng số'],
+[1,'assets/','Icon, màu, CSS'],
+];
+const H=31,W=26,X=10;
+const isLast=(i,l)=>{for(let j=i+1;j<T.length;j++){if(T[j][0]<l)return true;if(T[j][0]===l)return false}return true};
+const fo='<svg width="17" height="14" viewBox="0 0 17 14" style="flex:none"><path d="M0 2a1.5 1.5 0 0 1 1.5-1.5h4.6L8 2.5h7.500A1.500 1.500 0 0 1 17 4v8a1.500 1.500 0 0 1-1.500 1.500h-14A1.500 1.500 0 0 1 0 12z" fill="currentColor"/></svg>';
+const fi='<svg width="13" height="16" viewBox="0 0 13 16" style="flex:none"><path d="M1 1h7l4 4v10H1zM8 1v4h4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>';
+document.getElementById('t').innerHTML=T.map(([l,nm,ds,c='',st,p],i)=>{let g='';
+for(let k=1;k<l;k++)if(!isLast(i,k))g+=`<i class="g" style="left:${X+(k-1)*W}px;top:0;width:1.500px;height:${H}px"></i>`;
+if(l)g+=`<i class="g" style="left:${X+(l-1)*W}px;top:0;width:1.500px;height:${isLast(i,l)?H/2:H}px"></i><i class="g" style="left:${X+(l-1)*W}px;top:${H/2}px;width:15px;height:1.500px"></i>`;
+const d=nm.endsWith('/');
+return `<div class="r ${c} ${d?'d':''}">${g}<span class="nm" style="padding-left:${l*W+4}px">${d?fo:fi}${nm}</span>${st?`<span class="st">${st.map(n=>`<i class="n" style="font-style:normal">${n}</i>`).join('')}</span>`:''}<span class="ds">${ds}</span>${p?`<span class="p">${p}</span>`:''}</div>`}).join('');
+const F=[['ProductListView.vue','gọi list.run()'],['useProduct.ts','nối list với service'],['useAsync.ts','bật loading, chờ kết quả'],['productService.ts','GET /products'],['useApi.ts','gắn token, gửi đi']];
+document.getElementById('f').innerHTML=F.map((x,i)=>`<i class="n">${i+1}</i><div><b>${x[0]}</b> <i>${x[1]}</i></div>`+`<i class="ln"${i<4?'':' style="visibility:hidden"'}></i><span></span>`).join('')+'';
+</script>
+<script>document.getElementById('f').insertAdjacentHTML('afterend','<p class="note" style="margin-top:0">Dữ liệu quay về theo đường ngược lại, cất vào data trong useAsync, rồi BaseTable tự vẽ lại.</p>')</script>
+</body></html>

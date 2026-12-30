@@ -1,0 +1,30 @@
+@layer theme, base, antd, components, utilities;
+@import 'tailwindcss' source('../../');
+
+/*
+ * Màu của portal (bộ Slate & Cobalt), khai báo một lần ở đây. antd đọc lại qua antdTheme.ts.
+ * Dùng `@theme static` để Tailwind luôn xuất biến, kể cả màu chưa có class nào dùng.
+ * Viết mã hex, antd không đọc được oklch.
+ */
+@theme static {
+  /* Nền và bề mặt */
+  --color-body: #f8fafc;
+  --color-surface: #ffffff;
+  --color-border: #e2e8f0;
+
+  /* Màu chủ đạo */
+  --color-primary: #1e40af;
+  --color-primary-hover: #3b82f6;
+
+  /* Chữ */
+  --color-primary-text: #0f172a;
+  --color-secondary-text: #475569;
+
+  /* Trạng thái: màu chữ, viền và màu nền nhạt */
+  --color-success: #0f766e;
+  --color-success-bg: #ccfbf1;
+  --color-warning: #b45309;
+  --color-warning-bg: #fef3c7;
+  --color-error: #b91c1c;
+  --color-error-bg: #fee2e2;
+}

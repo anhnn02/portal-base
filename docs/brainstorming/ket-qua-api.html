@@ -1,0 +1,58 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0}
+body{width:1440px;padding:36px 40px 40px;background:#fff;color:#1f2430;font:17px/1.45 "Segoe UI",sans-serif}
+h1{font-size:28px;font-weight:600}.sub{color:#5b6475;margin:4px 0 24px}
+.band{border:1.5px solid;border-radius:10px;padding:18px 20px 20px}
+.hd{display:flex;align-items:baseline;gap:12px;margin-bottom:14px}
+.n{flex:none;width:30px;height:30px;border-radius:50%;color:#fff;font-weight:600;text-align:center;line-height:30px;align-self:center}
+.hd b{font-size:20px;font-weight:600}.hd code{font:600 16px Consolas,monospace;color:#4a5364}
+.a{border-color:#a9c5f3;background:#f4f8ff}.a .n{background:#1455c0}
+.b{border-color:#d3b8ec;background:#faf6fe}.b .n{background:#7a3db8}
+.c{border-color:#a4d8bd;background:#f2fbf6}.c .n{background:#0f7a4b}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:6px;overflow:hidden}
+td{padding:8px 14px;border-bottom:1px solid #dfe6f3}tr:last-child td{border-bottom:0}td:first-child{width:430px;font-weight:600}
+pre{font:16px/1.5 Consolas,monospace;white-space:pre;background:#fff;border-radius:6px;padding:12px 14px}
+pre b{color:#7a3db8}.c pre b{color:#0f7a4b}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.t{font-weight:600;margin-bottom:6px}.d{color:#4a5364;margin-top:7px;font-size:16px}
+.two{display:grid;grid-template-columns:760px 1fr;gap:20px;align-items:center}
+.ar{display:flex;justify-content:center;height:36px;align-items:center}
+</style></head><body>
+<h1>Kết quả gọi API: ai lo việc gì</h1>
+<p class="sub">Tầng 1 viết một lần cho cả dự án. Tầng 2 khai báo một lần cho mỗi API. Màn hình chỉ còn tầng 3.</p>
+<div class="band a"><div class="hd"><span class="n">1</span><b>Việc chung, màn hình không đụng tới</b><code>useApi.ts</code></div>
+<table>
+<tr><td>Request trùng</td><td>Chỉ gửi một, các nơi gọi cùng nhận kết quả</td></tr>
+<tr><td>HTTP 401</td><td>Báo hết phiên một lần, về trang đăng nhập</td></tr>
+<tr><td>HTTP 403</td><td>Báo không có quyền, đứng yên, lấy lại quyền mới</td></tr>
+<tr><td>HTTP 422</td><td>Popup gói dịch vụ hết hiệu lực, đóng thì đăng xuất</td></tr>
+<tr><td>HTTP 4xx khác, 5xx</td><td>Hiện câu của backend. Không có thì hiện câu theo từng HTTP code</td></tr>
+<tr><td>HTTP 200 nhưng <b>code</b> khác 0</td><td>Hiện câu của backend</td></tr>
+<tr><td>Mất mạng, quá thời gian</td><td>Mỗi loại một câu riêng</td></tr>
+<tr><td>Thêm, sửa, xóa thành công</td><td>Hiện câu của backend, nếu tầng 2 có bật</td></tr>
+</table></div>
+<div class="ar"><svg width="22" height="30"><path d="M11 1v25M3 18l8 9 8-9" fill="none" stroke="#8a93a5" stroke-width="3"/></svg></div>
+<div class="band b"><div class="hd"><span class="n">2</span><b>Khai báo cho từng API</b><code>productService.ts</code></div>
+<div class="two"><pre>deleteProduct: async (id: string, config?: AxiosRequestConfig) => {
+  await useApi().delete(`/products/${id}`, {
+    <b>showSuccess: true</b>,
+    ...config,
+  });
+},</pre>
+<div><p><b style="font-family:Consolas;color:#7a3db8">showSuccess</b>: thành công thì hiện thông báo.</p><p style="margin-top:10px"><b style="font-family:Consolas;color:#7a3db8">config</b>: để màn hình khai báo thêm mã lỗi nó tự xử lý. Chỉ thêm khi cần.</p></div></div></div>
+<div class="ar"><svg width="22" height="30"><path d="M11 1v25M3 18l8 9 8-9" fill="none" stroke="#8a93a5" stroke-width="3"/></svg></div>
+<div class="band c"><div class="hd"><span class="n">3</span><b>Màn hình chỉ lo: xong thì làm gì tiếp</b><code>views/app/product/</code></div>
+<div class="g">
+<div><p class="t">Thêm, sửa</p><pre>const { success } = await create.run(payload);
+<b>if (success) await backToList();</b></pre><p class="d">Lỗi: ở lại form, dữ liệu đang nhập còn nguyên.</p></div>
+<div><p class="t">Xóa, duyệt, khóa trong danh sách</p><pre>const { success } = await remove.run(product.id);
+<b>if (success) await fetchProductList();</b></pre><p class="d">Lỗi: dòng còn nguyên, không tải lại.</p></div>
+<div><p class="t">Danh sách, chi tiết</p><pre>&lt;BaseTable <b>:error="listError"</b>
+  <b>@retry="fetchProductList"</b> /></pre><p class="d">Lỗi: bảng hiện "Không tải được dữ liệu" và nút Thử lại.</p></div>
+<div><p class="t">Một mã lỗi cần xử lý riêng (code hoặc HTTP code)</p><pre>const { error } = await remove.run(product.id, {
+  <b>skipError: [PRODUCT_ERROR_CODE.IN_USE]</b>,
+});
+if (<b>error?.is(PRODUCT_ERROR_CODE.IN_USE)</b>)
+  isInUseOpen.value = true;</pre><p class="d">HTTP code viết y hệt: <b>HTTP_STATUS.NOT_FOUND</b>. Mã khác vẫn tự hiện câu báo.</p></div>
+</div></div>
+</body></html>

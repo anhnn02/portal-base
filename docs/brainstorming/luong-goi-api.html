@@ -1,0 +1,79 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0}
+body{width:1440px;padding:36px 40px 40px;background:#fff;color:#1f2430;font:17px/1.45 "Segoe UI",sans-serif}
+h1{font-size:28px;font-weight:600}
+.sub{color:#5b6475;margin:4px 0 22px}
+.g{display:grid;grid-template-columns:1fr 216px 1fr;column-gap:22px}
+.h{font-weight:600;font-size:18px;padding-bottom:10px}
+.h.l{color:#1455c0}.h.r{color:#0f7a4b}.h.m{text-align:center;color:#5b6475}
+.row{display:contents}
+.c{border:1.5px solid;border-radius:8px;padding:12px 16px 13px;align-self:stretch}
+.c.l{border-color:#a9c5f3;background:#f4f8ff}.c.r{border-color:#a4d8bd;background:#f2fbf6}
+.t{display:flex;gap:10px;align-items:baseline;margin-bottom:7px}
+.n{flex:none;width:27px;height:27px;border-radius:50%;color:#fff;font-size:15px;font-weight:600;text-align:center;line-height:27px}
+.l .n{background:#1455c0}.r .n{background:#0f7a4b}.e .n{background:#b3261e}
+pre{font:15.5px/1.5 Consolas,monospace;white-space:pre;color:#1f2430}
+pre b{font-weight:700;color:#1455c0}.r pre b{color:#0f7a4b}.e pre b{color:#b3261e}
+.m{align-self:center;text-align:center}
+.f{border-radius:8px;background:#262d3d;color:#fff;padding:12px 8px}
+.f strong{display:block;font-size:17px;font-weight:600}.f span{font-size:14.5px;color:#cdd4e3}
+.ar{height:34px;display:flex;justify-content:center;align-items:center}
+.ar svg{display:block}
+.err{margin-top:28px;border-top:1.5px solid #e2e5ec;padding-top:18px}
+.err .h{color:#b3261e}
+.eg{display:grid;grid-template-columns:1fr 34px 1fr 34px 1fr;align-items:center}
+.c.e{border-color:#efb8b3;background:#fff6f5}
+.eg svg{justify-self:center}
+</style></head><body>
+<h1>Luồng lấy danh sách sản phẩm trong vue-3-base</h1>
+<p class="sub">Cột trái đọc từ trên xuống: màn hình gọi API. Cột phải đọc từ dưới lên: dữ liệu quay về màn hình.</p>
+<div class="g" id="g"></div>
+<div class="err"><p class="h">Khi API báo lỗi, luồng rẽ từ bước 7</p><div class="eg" id="e"></div></div>
+<script>
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\[\[/g,'<b>').replace(/\]\]/g,'</b>');
+const R=[
+[['1','Màn hình mở lên thì gọi',`const { list } = useProduct()
+const fetchList = async () => {
+  await [[list.run]]({ page: 1, pageSize: 10 })
+}
+onMounted(fetchList)`],['ProductList.vue','Màn hình'],['10','Vẽ từng sản phẩm ra màn hình',`<div v-for="product in
+     [[list.data.value.items]]">
+  <p>{{ product.name }}</p>
+</div>`]],
+[['2','Nối từng việc với service',`const listState = useAsync(
+  (params) => [[productService.list]](params ?? {}),
+)
+return { list: listState, detail, create, ... }`],['useProduct.ts','Gom 5 việc của sản phẩm'],null],
+[['3','Bật loading rồi chạy hàm',`loading.value = true
+error.value = null
+const result = await [[fn(...args)]]`],['useAsync.ts','Giữ loading, error, data'],['9','Cất kết quả, tắt loading',`[[data.value = result]]
+loading.value = false
+// màn hình tự vẽ lại vì data đổi`]],
+[['4','Khai báo đường dẫn API',`const api = useApi()
+const res = await [[api.get]]('/products',
+  { params })`],['productService.ts','Biết đường dẫn API'],['8','Trả phần dữ liệu',`[[return res.data]]
+// { items: [...], total: 21 }`]],
+[['5','Gắn token, hủy request trùng',`config.headers.Authorization =
+  [[\`Bearer \${token}\`]]
+if (existing) existing.abort()`],['useApi.ts','Axios dùng chung'],['7','Bỏ lớp vỏ của backend',`if (body.code === API_ERROR_CODE.SUCCESS) {
+  [[response.data = body.data]]
+  return response
+}`]],
+[['6','Request gửi đi',`GET /products?page=1&pageSize=10
+Authorization: Bearer ...`],['Backend','Trả dữ liệu'],['','Dữ liệu backend trả',`{ code: 0, message: '...',
+  [[data]]: { items: [...], total: 21 } }`]],
+];
+const arrow=(up,c)=>`<svg width="22" height="30" viewBox="0 0 22 30"><path d="${up?'M11 29V4M3 12l8-9 8 9':'M11 1v25M3 18l8 9 8-9'}" fill="none" stroke="${c}" stroke-width="3"/></svg>`;
+const cell=(k,d)=>d?`<div class="c ${k}"><div class="t">${d[0]?`<span class="n">${d[0]}</span>`:''}<span>${d[1]}</span></div><pre>${esc(d[2])}</pre></div>`:`<div style="display:flex;justify-content:center"><svg width="22" height="100%" viewBox="0 0 22 100" preserveAspectRatio="none"><path d="M11 0V100" stroke="#0f7a4b" stroke-width="3"/></svg></div>`;
+let h='<p class="h l">Gọi đi</p><p class="h m">File</p><p class="h r">Dữ liệu về</p>';
+R.forEach((x,i)=>{h+=cell('l',x[0])+`<div class="m"><div class="f"><strong>${x[1][0]}</strong><span>${x[1][1]}</span></div></div>`+cell('r',x[2]);
+if(i<R.length-1){const pass=R[i+1][2]===null;const above=x[2]===null;h+=`<div class="ar">${arrow(false,'#1455c0')}</div><div></div><div class="ar">${above?'<svg width="22" height="34"><path d="M11 0V34" stroke="#0f7a4b" stroke-width="3"/></svg>':(pass?'<svg width="22" height="34" viewBox="0 0 22 34"><path d="M11 34V4M3 12l8-9 8 9" fill="none" stroke="#0f7a4b" stroke-width="3"/></svg>':arrow(true,'#0f7a4b'))}</div>`}});
+document.getElementById('g').innerHTML=h;
+const E=[['7a','useApi.ts hiện thông báo rồi ném lỗi',`[[useToast().error(message)]]
+throw new ApiError(body.code, ...)`],['7b','useAsync.ts ghi lại lỗi',`error.value = err
+return null
+loading.value = false`],['7c','ProductList.vue báo lần nữa, toast hiện số 2',`if (list.error.value) {
+  [[toast.error]](list.error.value.message)
+}`]];
+document.getElementById('e').innerHTML=E.map(d=>cell('e',d)).join('<svg width="30" height="22" viewBox="0 0 30 22"><path d="M1 11h25M18 3l9 8-9 8" fill="none" stroke="#b3261e" stroke-width="3"/></svg>');
+</script></body></html>
