@@ -34,11 +34,17 @@
   --color-secondary-text: #667085;
   --color-muted-text: #98a2b3;
 
-  /* Trạng thái: màu chữ, viền và màu nền nhạt */
+  /* Trạng thái: màu chữ/icon, nền nhạt, viền */
   --color-success: #0f766e;
-  --color-success-bg: #ccfbf1;
+  --color-success-bg: #f0fdfa;
+  --color-success-border: #99f6e4;
   --color-warning: #b45309;
-  --color-warning-bg: #fef3c7;
+  --color-warning-bg: #fffbeb;
+  --color-warning-border: #fde68a;
   --color-error: #b91c1c;
-  --color-error-bg: #fee2e2;
+  --color-error-bg: #fef2f2;
+  --color-error-border: #fecaca;
+  --color-info: #1d4ed8;
+  --color-info-bg: #eff6ff;
+  --color-info-border: #bfdbfe;
 }

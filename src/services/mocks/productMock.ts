@@ -1,11 +1,12 @@
+import { HTTP_STATUS } from '@/constants/httpStatus';
 import { SALE_TYPE } from '@/constants/product';
+import { HTTP_ERROR_TEXT } from '@/constants/text';
 import type { PageParams, PageResult } from '@/types/common';
+import type { productApi } from '@/services/productService';
+import { ApiError } from '@/types/apiError';
 import type { Product, ProductFilter, ProductSort } from '@/types/product';
+import { mockRequest } from './mockRequest';
 
-/**
- * Dữ liệu giả để xem giao diện khi chạy dev không có backend (VITE_AUTH_DISABLED=true).
- * Có backend thật thì xóa file này và các chỗ gọi.
- */
 const SAMPLES = [
   { name: 'Áo thun cotton basic', category: 'Thời trang', brand: 'Coolmate' },
   { name: 'Quần jean slim fit', category: 'Thời trang', brand: 'Levi’s' },
@@ -21,7 +22,7 @@ const SAMPLES = [
   { name: 'Sạc dự phòng 20.000mAh', category: 'Điện tử', brand: 'Anker' },
 ];
 
-export const mockProducts: Product[] = Array.from({ length: 36 }, (_, index) => {
+const mockProducts: Product[] = Array.from({ length: 36 }, (_, index) => {
   const sample = SAMPLES[index % SAMPLES.length]!;
   return {
     id: index + 1,
@@ -38,18 +39,22 @@ export const mockProducts: Product[] = Array.from({ length: 36 }, (_, index) => 
   };
 });
 
-export const getMockProductPage = ({
+const getMockProductPage = ({
   page,
   pageSize,
   keyword,
   stockStatus,
+  category,
+  saleType,
   sortBy,
   sortOrder,
 }: PageParams & ProductFilter & ProductSort): PageResult<Product> => {
   const matched = mockProducts.filter(
     (product) =>
       product.name.toLowerCase().includes(keyword.trim().toLowerCase()) &&
-      (!stockStatus || (stockStatus === 'inStock') === product.stock > 0),
+      (!stockStatus || (stockStatus === 'inStock') === product.stock > 0) &&
+      (!category || product.category === category) &&
+      (!saleType || product.saleType === saleType),
   );
   if (sortBy) {
     const direction = sortOrder === 'desc' ? -1 : 1;
@@ -61,5 +66,20 @@ export const getMockProductPage = ({
   return { items: matched.slice((page - 1) * pageSize, page * pageSize), total: matched.length };
 };
 
-export const getMockProduct = (id: string) =>
-  mockProducts.find((product) => String(product.id) === id) ?? null;
+const getMockProduct = (id: Product['id'] | string) => {
+  const product = mockProducts.find((item) => String(item.id) === String(id));
+  if (product) return product;
+  const status = HTTP_STATUS.NOT_FOUND;
+  throw new ApiError(status, HTTP_ERROR_TEXT[status] ?? '', undefined, status);
+};
+
+export const productMockService: typeof productApi = {
+  getProductList: (params) => mockRequest(() => getMockProductPage(params)),
+  getProductDetail: (id) => mockRequest(() => getMockProduct(id)),
+  createProduct: () => mockRequest(() => ({ id: mockProducts.length + 1 }), { showSuccess: true }),
+  updateProduct: () => mockRequest(() => undefined, { showSuccess: true }),
+  deleteProduct: () => mockRequest(() => undefined, { showSuccess: true }),
+  exportProducts: () =>
+    mockRequest(() => ({ blob: new Blob([''], { type: 'text/csv' }), fileName: 'san-pham.csv' })),
+  rejectProduct: () => mockRequest(() => undefined, { showSuccess: true }),
+};

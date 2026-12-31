@@ -24,6 +24,8 @@ export type StockStatus = 'inStock' | 'outOfStock';
 export interface ProductFilter {
   keyword: string;
   stockStatus?: StockStatus;
+  category?: string;
+  saleType?: SaleType;
 }
 
 export interface ProductSort {

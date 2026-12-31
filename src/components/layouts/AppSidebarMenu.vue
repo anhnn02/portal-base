@@ -4,57 +4,14 @@ import type { MenuProps } from 'antdv-next';
 import { computed, h, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import type { AppIcon } from '@/assets/icons';
+import { MENU, type MenuEntry, type MenuLeaf } from '@/constants/menu';
+import { isMenuParent as isParent } from '@/utils/menu';
 import BaseIcon from '@/components/base/BaseIcon.vue';
 import { usePermission } from '@/composables/usePermission';
 import { iconSize } from '@/components/base/BaseIcon.vue';
 import { menuItemMarginInline } from '@/assets/styles/antdTheme';
-import { PERMISSION, type Permission } from '@/constants/permission';
-import { ROUTE_NAME, ROUTE_PATH, type RouteName } from '@/constants/router';
 
-interface MenuLeaf {
-  route: RouteName;
-  label: string;
-  path: string;
-  icon?: AppIcon;
-  permission?: Permission;
-}
-
-interface MenuParent {
-  key: string;
-  label: string;
-  icon: AppIcon;
-  children: MenuLeaf[];
-}
-
-type MenuEntry = MenuLeaf | MenuParent;
 type ItemType = NonNullable<MenuProps['items']>[number];
-
-const MENU: MenuEntry[] = [
-  {
-    route: ROUTE_NAME.DASHBOARD,
-    label: 'Tổng quan',
-    path: ROUTE_PATH.DASHBOARD,
-    icon: 'dashboard',
-  },
-  {
-    key: 'inventory',
-    label: 'Quản lý kho',
-    icon: 'product',
-    children: [
-      {
-        route: ROUTE_NAME.PRODUCT_LIST,
-        label: 'Sản phẩm',
-        path: ROUTE_PATH.PRODUCT_LIST,
-        permission: PERMISSION.PRODUCT_VIEW,
-      },
-      {
-        route: ROUTE_NAME.INVENTORY_SETTING,
-        label: 'Cấu hình',
-        path: ROUTE_PATH.INVENTORY_SETTING,
-      },
-    ],
-  },
-];
 
 const inlineIndent = iconSize.md + 10;
 const subItemPadding = menuItemMarginInline;
@@ -68,7 +25,6 @@ const route = useRoute();
 const router = useRouter();
 const { hasPermission } = usePermission();
 
-const isParent = (entry: MenuEntry): entry is MenuParent => 'children' in entry;
 const canSee = (leaf: MenuLeaf) => !leaf.permission || hasPermission(leaf.permission);
 
 const renderIcon = (name: AppIcon) => h(BaseIcon, { name, size: 'md' });
@@ -79,27 +35,45 @@ const toItem = (leaf: MenuLeaf, level: 1 | 2): ItemType => ({
   icon: level === 1 && leaf.icon ? renderIcon(leaf.icon) : undefined,
 });
 
-const visibleMenu = computed(() =>
-  MENU.map((entry) =>
-    isParent(entry) ? { ...entry, children: entry.children.filter(canSee) } : entry,
-  ).filter((entry) => (isParent(entry) ? entry.children.length > 0 : canSee(entry))),
-);
+const filterEntries = (entries: MenuEntry[]) =>
+  entries
+    .map((entry) =>
+      isParent(entry) ? { ...entry, children: entry.children.filter(canSee) } : entry,
+    )
+    .filter((entry) => (isParent(entry) ? entry.children.length > 0 : canSee(entry)));
 
-const menuItems = computed<ItemType[]>(() =>
-  visibleMenu.value.map((entry) =>
-    isParent(entry)
-      ? {
-          key: entry.key,
-          label: entry.label,
-          icon: renderIcon(entry.icon),
-          children: entry.children.map((leaf) => toItem(leaf, 2)),
-        }
-      : toItem(entry, 1),
+const visibleGroups = computed(() =>
+  MENU.map((group) => ({ ...group, items: filterEntries(group.items) })).filter(
+    (group) => group.items.length > 0,
   ),
 );
+const visibleMenu = computed(() => visibleGroups.value.flatMap((group) => group.items));
+
+const toEntryItem = (entry: MenuEntry): ItemType =>
+  isParent(entry)
+    ? {
+        key: entry.key,
+        label: entry.label,
+        icon: renderIcon(entry.icon),
+        children: entry.children.map((leaf) => toItem(leaf, 2)),
+      }
+    : toItem(entry, 1);
 
 const items = computed<ItemType[]>(() =>
-  props.collapsed ? menuItems.value : [{ type: 'group', label: 'MENU', children: menuItems.value }],
+  props.collapsed
+    ? visibleMenu.value.map(toEntryItem)
+    : visibleGroups.value.flatMap((group) =>
+        group.label
+          ? [
+              {
+                type: 'group',
+                key: group.key,
+                label: group.label,
+                children: group.items.map(toEntryItem),
+              },
+            ]
+          : group.items.map(toEntryItem),
+      ),
 );
 
 const activeLeaf = computed(() => {
@@ -153,6 +127,10 @@ const openMenu = ({ key }: { key: string | number }) => router.push({ name: Stri
 
 <style scoped>
 @reference '@/assets/styles/main.css';
+
+.app-sidebar-menu :deep(.ant-menu-item-group-title) {
+  @apply text-xs uppercase;
+}
 
 .app-sidebar-menu :deep(.ant-menu-submenu-selected > .ant-menu-submenu-title) {
   @apply bg-primary-bg text-primary;

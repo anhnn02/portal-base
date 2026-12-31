@@ -2,35 +2,54 @@
 import { computed } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import BaseBreadcrumb from '@/components/base/BaseBreadcrumb.vue';
-import { ROUTE_NAME, type RouteName } from '@/constants/router';
-
-defineProps<{ title: string }>();
+import BaseIcon from '@/components/base/BaseIcon.vue';
+import { MENU } from '@/constants/menu';
+import { isMenuParent } from '@/utils/menu';
+import type { RouteName } from '@/constants/router';
 
 const route = useRoute();
 const router = useRouter();
 
-const getCrumb = (name: RouteName) => {
-  const target = router.resolve({ name });
-  return { title: target.meta.title ?? '', path: target.path, parent: target.meta.parent };
+const findMenu = (name: RouteName) => {
+  for (const entry of MENU.flatMap((group) => group.items)) {
+    if (!isMenuParent(entry)) {
+      if (entry.route === name) return { icon: entry.icon };
+      continue;
+    }
+    if (entry.children.some((child) => child.route === name)) {
+      return { icon: entry.icon, group: entry.label };
+    }
+  }
 };
 
-const crumbs = computed(() => {
-  const items: { title: string; path?: string }[] = [{ title: route.meta.title ?? '' }];
+const pages = computed(() => {
+  const items = [{ name: route.name as RouteName, title: route.meta.title ?? '', path: '' }];
   let parent = route.meta.parent;
   while (parent) {
-    const crumb = getCrumb(parent);
-    items.unshift(crumb);
-    parent = crumb.parent;
+    const target = router.resolve({ name: parent });
+    items.unshift({ name: parent, title: target.meta.title ?? '', path: target.path });
+    parent = target.meta.parent;
   }
-  if (route.name !== ROUTE_NAME.DASHBOARD) items.unshift(getCrumb(ROUTE_NAME.DASHBOARD));
   return items;
 });
+
+const menu = computed(() => findMenu(pages.value[0]!.name));
+
+const crumbs = computed(() => [
+  ...(menu.value?.group ? [{ title: menu.value.group }] : []),
+  ...pages.value.map(({ title, path }) => ({ title, path: path || undefined })),
+]);
 </script>
 
 <template>
   <header class="page-header">
-    <div>
-      <h1 class="page-header__title">{{ title }}</h1>
+    <div class="page-header__title">
+      <BaseIcon
+        v-if="menu?.icon"
+        :name="menu.icon"
+        size="md"
+        class="page-header__icon"
+      />
       <BaseBreadcrumb
         :items="crumbs"
         @navigate="router.push"
@@ -48,7 +67,11 @@ const crumbs = computed(() => {
 }
 
 .page-header__title {
-  @apply mb-1 text-lg font-semibold text-heading-text;
+  @apply flex min-w-0 items-center gap-2;
+}
+
+.page-header__icon {
+  @apply shrink-0 text-secondary-text;
 }
 
 .page-header__actions {

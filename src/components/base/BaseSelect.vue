@@ -7,14 +7,18 @@ import BaseButton from '@/components/base/BaseButton.vue';
 
 defineOptions({ inheritAttrs: false });
 
-const props = defineProps<{
-  name: string;
-  label?: string;
-  required?: boolean;
-  options: { label: string; value: number | string }[];
-  loading?: boolean;
-  error?: Error | null;
-}>();
+const props = withDefaults(
+  defineProps<{
+    name: string;
+    label?: string;
+    required?: boolean;
+    options: { label: string; value: number | string }[];
+    loading?: boolean;
+    error?: Error | null;
+    layout?: 'vertical' | 'horizontal';
+  }>(),
+  { label: undefined, error: null, layout: 'vertical' },
+);
 defineEmits<{ retry: [] }>();
 
 const { value, errorMessage } = useField<SelectProps['value']>(() => props.name);
@@ -37,7 +41,9 @@ const getSelectedText = (selected: unknown) => {
     :required="required"
     :validate-status="helpText ? 'error' : undefined"
     :help="helpText"
-    layout="vertical"
+    :layout="layout"
+    :colon="false"
+    label-align="start"
   >
     <Select
       v-bind="$attrs"

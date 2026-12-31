@@ -6,7 +6,6 @@ import PageHeader from '@/components/common/PageHeader.vue';
 
 withDefaults(
   defineProps<{
-    title: string;
     saving?: boolean;
     loading?: boolean;
     error?: Error | null;
@@ -23,10 +22,7 @@ defineEmits<{ submit: []; cancel: []; retry: [] }>();
     class="page-form"
     @submit.prevent="$emit('submit')"
   >
-    <PageHeader
-      :title="title"
-      class="page-form__header"
-    />
+    <PageHeader class="page-form__header" />
     <BaseError
       v-if="error"
       class="page-form__error"

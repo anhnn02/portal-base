@@ -17,7 +17,7 @@ import { productSchema } from '@/schemas/productSchema';
 import type { Product, ProductPayload } from '@/types/product';
 import dayjs, { type Dayjs } from '@/utils/dayjs';
 
-const props = defineProps<{ title: string; saving?: boolean; product?: Product }>();
+const props = defineProps<{ saving?: boolean; product?: Product }>();
 const emit = defineEmits<{ submit: [payload: ProductPayload]; cancel: [] }>();
 
 const categoryOptions = PRODUCT_CATEGORIES.map((category) => ({
@@ -51,7 +51,6 @@ defineExpose({ setFieldError });
 
 <template>
   <PageForm
-    :title="title"
     :saving="saving"
     @submit="submitForm"
     @cancel="$emit('cancel')"

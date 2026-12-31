@@ -32,3 +32,6 @@ export const SIDEBAR_COLLAPSED_BREAKPOINT = 1024;
  */
 export const IS_AUTH_DISABLED =
   import.meta.env.DEV && import.meta.env.VITE_AUTH_DISABLED === 'true';
+
+/** Dùng dữ liệu giả trong `services/mocks` thay cho backend. Chỉ có tác dụng khi chạy dev. */
+export const IS_MOCK = import.meta.env.DEV && import.meta.env.VITE_USE_MOCK === 'true';

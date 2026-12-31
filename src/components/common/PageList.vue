@@ -1,15 +1,10 @@
 <script setup lang="ts">
 import PageHeader from '@/components/common/PageHeader.vue';
-
-defineProps<{ title: string }>();
 </script>
 
 <template>
   <section class="page-list">
-    <PageHeader
-      :title="title"
-      class="page-list__header"
-    >
+    <PageHeader class="page-list__header">
       <template #actions><slot name="actions" /></template>
     </PageHeader>
     <div
